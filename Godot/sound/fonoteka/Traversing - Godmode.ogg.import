@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cuxqr4aiqp574"
+path="res://.godot/imported/Traversing - Godmode.ogg-6a856134a5340f28f05f21adcff28433.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Traversing - Godmode.ogg"
+dest_files=["res://.godot/imported/Traversing - Godmode.ogg-6a856134a5340f28f05f21adcff28433.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

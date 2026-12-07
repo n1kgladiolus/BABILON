@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://doosgad4y51nf"
+path="res://.godot/imported/squelching_3.wav-f5c015fd93f48cc65175d0f594cc0d98.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Combat and Gore/squelching_3.wav"
+dest_files=["res://.godot/imported/squelching_3.wav-f5c015fd93f48cc65175d0f594cc0d98.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

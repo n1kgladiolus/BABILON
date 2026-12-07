@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cyv4njxxcrga"]
+
+[ext_resource type="AudioStream" uid="uid://cpgxacdrpkiwt" path="res://sound/400 Sounds Pack/Environment/ambient_wind.wav" id="1_vtoso"]
+
+[sub_resource type="GDScript" id="GDScript_x6e3h"]
+script/source = "extends AudioStreamPlayer
+
+var select_folder = 3
+@export_dir var fonoteka_folder: String = \"res://sound/fonoteka/\"
+@export_dir var pirat_folder: String = \"res://sound/pirat/music/\"
+@export_dir var new_ost_folder: String = \"res://sound/new_ost/\"
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var playlist
+	match select_folder:
+		1 : playlist = create_playlist_from_folder(pirat_folder)
+		2 : playlist = create_playlist_from_folder(fonoteka_folder)
+		3 : playlist = create_playlist_from_folder(new_ost_folder)
+	if playlist:
+		playlist.shuffle = true
+		self.stream = playlist
+		self.play()
+
+
+func _process(delta: float) -> void:
+	pass
+
+func create_playlist_from_folder(folder_path: String) -> AudioStreamPlaylist:
+	var dir := DirAccess.open(folder_path)
+	if not dir:
+		push_error(\"Не удалось открыть папку: \" + folder_path)
+		return null
+	var playlist := AudioStreamPlaylist.new()
+	var index := 0
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	while file_name != \"\":
+		if not dir.current_is_dir() and not file_name.begins_with(\".\"):
+			var clean_name := file_name.trim_suffix(\".import\")
+			var ext := clean_name.get_extension().to_lower()
+			if ext in [\"mp3\", \"ogg\", \"wav\"]:
+				var full_path := folder_path.path_join(clean_name)
+				var audio_stream := load(full_path) as AudioStream
+				if audio_stream:
+					playlist.set_list_stream(index, audio_stream)
+					index += 1
+					if index >= AudioStreamPlaylist.MAX_STREAMS:
+						break
+		file_name = dir.get_next()
+	dir.list_dir_end()
+	
+	playlist.stream_count = index
+	return playlist
+"
+
+[sub_resource type="GDScript" id="GDScript_8fs7u"]
+script/source = "extends AudioStreamPlayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var tween = create_tween()
+	tween.tween_method(
+		func(val: float): volume_db = linear_to_db(val),
+		0.0,
+		db_to_linear(-0.3),
+		5
+	)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Audio" type="Node" unique_id=1254639416]
+
+[node name="embient" type="AudioStreamPlayer" parent="." unique_id=673071472]
+bus = &"music"
+script = SubResource("GDScript_x6e3h")
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=1873873750]
+bus = &"Action"
+
+[node name="wind" type="AudioStreamPlayer" parent="." unique_id=1864375874]
+stream = ExtResource("1_vtoso")
+volume_db = -50.0
+autoplay = true
+bus = &"wind"
+script = SubResource("GDScript_8fs7u")
+
+[node name="effect_1" type="AudioStreamPlayer" parent="." unique_id=14497306]
+bus = &"Action"
+
+[node name="effect_2" type="AudioStreamPlayer" parent="." unique_id=413295271]
+bus = &"Action"

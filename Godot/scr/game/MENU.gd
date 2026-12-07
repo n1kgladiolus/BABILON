@@ -1,23 +1,61 @@
 extends Node
 
-@onready var Nlist: Array[Node] = [
-	$UI/mainbox/mainbox2/Menu/Menu/Container/username,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/pass,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/log_in,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/log_in_errors,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/lobby_list,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/profile,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/settings,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/autors,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/rules,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/exit,
-	$UI/mainbox/mainbox2/Menu/Menu/Container/Timer,
-	$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list,
-	$UI/mainbox/mainbox2/Window/Panel/Panel/profile,
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings,
-	$UI/mainbox/mainbox2/Window/Panel/Panel/autors,
-	$UI/mainbox/mainbox2/Window/Panel/Panel/rules,
-	]
+@onready var NodeL: Dictionary[String, Node] = {
+	"UI" : $UI_MENU,
+	"Zanaves" : $Zanaves/SubViewport/World_dop,
+	
+	"left_p" : $UI_MENU/left,
+	"right_p" : $UI_MENU/right,
+	
+	"lg_username" : $UI_MENU/left/cnt/lg_username,
+	"lg_pass" : $UI_MENU/left/cnt/lg_pass,
+	"lg_button" : $UI_MENU/left/cnt/lg_button,
+	"log_in_errors" : $UI_MENU/left/cnt/log_in_errors,
+	"lobby_in_b" : $UI_MENU/left/cnt/lobby_in,
+	"lobby_list_b" : $UI_MENU/left/cnt/lobby_list,
+	"profile_b" : $UI_MENU/left/cnt/profile,
+	"settings_b" : $UI_MENU/left/cnt/settings,
+	"autors_b" : $UI_MENU/left/cnt/autors,
+	"rules_b" : $UI_MENU/left/cnt/rules,
+	"exit_b" : $UI_MENU/left/cnt/exit,
+	
+	"lobby_in_w" : $UI_MENU/right/back/lobby_in,
+	"lobby_list_w" : $UI_MENU/right/back/lobby_list,
+	"profile_w" : $UI_MENU/right/back/profile,
+	"settings_w" : $UI_MENU/right/back/settings,
+	"autors_w" : $UI_MENU/right/back/autors,
+	"rules_w" : $UI_MENU/right/back/rules,
+	
+	"world" : $World,
+	"menu_cam" : $Menu_cam,
+	"popupPanel" : $PopupPanel,
+	
+	"lobby_tree" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer/List,
+	"lobby_create_button" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer2/Create/lobby_create_button,
+	"lobby_create_name" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer2/Create/lobby_name,
+	"lobby_create_pass" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer2/Create/lobby_pass,
+	
+	}
+
+
+#@onready var Nlist: Array[Node] = [
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/username,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/pass,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/log_in,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/log_in_errors,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/lobby_list,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/profile,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/settings,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/autors,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/rules,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/exit,
+	#$UI/mainbox/mainbox2/Menu/Menu/Container/Timer,
+	#$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list,
+	#$UI/mainbox/mainbox2/Window/Panel/Panel/profile,
+	#$UI/mainbox/mainbox2/Window/Panel/Panel/settings,
+	#$UI/mainbox/mainbox2/Window/Panel/Panel/autors,
+	#$UI/mainbox/mainbox2/Window/Panel/Panel/rules,
+	#]
 
 @onready var king_material: Dictionary = {
 	"M_BEAR" : preload("res://visual/material/establishment/mBear.tres"),
@@ -31,6 +69,11 @@ extends Node
 var tween
 var lobby_list
 
+var pass_dialog: ConfirmationDialog
+var pass_edit: LineEdit
+var error_dialog: AcceptDialog
+
+
 var lobby_param: Dictionary = {
 	"name" : null,
 	"pass" : null,
@@ -39,7 +82,9 @@ var lobby_param: Dictionary = {
 
 var command_list: Dictionary = {
 	"client_log_in" : client_log_in,
-	"lobby_list_update" : lobby_list_update
+	"lobby_list_update" : lobby_list_update,
+	"lobby_connect_error" : func(_d): NodeL["UI"].visible = true,
+	"lobby_join_error" : lobby_join_error,
 	}
 
 
@@ -48,17 +93,21 @@ var RUN
 var CLIENT
 
 func _ready() -> void:
+	if R.debag_alloff:
+		return
 	NET = R.NET
 	RUN = get_node("/root/RUN")
 	CLIENT = get_node("/root/CLIENT")
 	CLIENT.log_in_data["VERSION"] = ProjectSettings.get_setting("application/config/version", "1.0.0")
 	log_in_save()
-	debug_buttons()
-	$World.get_node("environment").to_night(0)
+	#debug_buttons()
+	NodeL["world"].get_node("environment").to_night(0)
 	buttons()
+	lobby_tree_setup()
 	set_king_material()
 	audio_settings()
 	ded_connect()
+	zanaves(3)
 
 
 
@@ -94,117 +143,98 @@ func debug_buttons():
 		)
 
 func buttons():
-	Nlist[0].text_changed.connect(func(text):
+	NodeL["lg_username"].text_changed.connect(func(text):
 		CLIENT.log_in_data["USERNAME"] = str(text)
 		)
-	Nlist[1].text_changed.connect(func(text):
+	NodeL["lg_pass"].text_changed.connect(func(text):
 		CLIENT.log_in_data["PASSWORD"] = str(text)
 		)
-	Nlist[2].pressed.connect(func():
+	NodeL["lg_button"].pressed.connect(func():
 		if CLIENT.log_in_data["USERNAME"].length() < 3:
-			Nlist[3].text = "Слишком короткое имя"
+			NodeL["log_in_errors"].text = "Слишком короткое имя"
 			return
 		elif CLIENT.log_in_data["USERNAME"].length() > 14:
-			Nlist[3].text = "Слишком длинное имя"
+			NodeL["log_in_errors"].text = "Слишком длинное имя"
 			return
 		elif CLIENT.log_in_data["PASSWORD"].length() == 0:
-			Nlist[3].text = "Хотяб один символ пароля"
+			NodeL["log_in_errors"].text = "Хотяб один символ пароля"
 			return
-		elif Nlist[10].time_left != 0:
-			Nlist[3].text = "Не спамьте вход"
-			return
+		#elif Nlist[10].time_left != 0:
+			#NodeL["log_in_errors"].text = "Не спамьте вход"
+			#return
 		else:
-			Nlist[10].start()
-			Nlist[3].text = "Ожидаем ответ"
-			Nlist[0].editable = false
-			Nlist[1].editable = false
+			#Nlist[10].start()
+			NodeL["log_in_errors"].text = "Ожидаем ответ"
+			NodeL["lg_username"].editable = false
+			NodeL["lg_pass"].editable = false
 			CLIENT.logpass.USERNAME = CLIENT.log_in_data["USERNAME"]
 			CLIENT.logpass.PASSWORD = CLIENT.log_in_data["PASSWORD"]
 			CLIENT.save_client_local_logpass()
 			var data = ["client_log_in", CLIENT.log_in_data]
 			send_ms(data)
 		)
-	Nlist[9].pressed.connect(func():
+	NodeL["exit_b"].pressed.connect(func():
 		get_tree().quit()
 		)
 	
-	for b in Nlist[5].button_group.get_buttons():
+	for b in NodeL["profile_b"].button_group.get_buttons():
 		b.toggled.connect(func(mod):
-			if Nlist[5].button_group.get_pressed_button() == null:
+			if NodeL["profile_b"].button_group.get_pressed_button() == null:
 				await zanaves(1)
-				$UI/mainbox/mainbox2/Window.visible = $UI/mainbox/mainbox2/Window.get_meta("PV")
+				NodeL["right_p"].visible = NodeL["right_p"].get_meta("PV")
 			else:
 				await zanaves(2)
-				$UI/mainbox/mainbox2/Window.visible = $UI/mainbox/mainbox2/Window.get_meta("PV")
+				NodeL["right_p"].visible = NodeL["right_p"].get_meta("PV")
 			)
 	
-	Nlist[5].button_group.pressed.connect(func(button):
-		for n in $UI/mainbox/mainbox2/Window/Panel/Panel.get_children():
-			if n.name != button.name:
-				n.visible = false
+	NodeL["profile_b"].button_group.pressed.connect(func(button):
+		for w in NodeL["right_p"].get_node("back").get_children():
+			if w.is_in_group("right_w") and w.name != button.name:
+				w.visible = false
 		match button.name:
+			"lobby_in" : 
+				NodeL["lobby_in_w"].visible = true
 			"lobby_list":
-				if Nlist[5].button_group.get_pressed_button() != button:
-					return
-				Nlist[11].visible = true
+				NodeL["lobby_list_w"].visible = true
 				var data = ["lobby_list_update"]
 				send_ms(data)
-				$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.clear()
-				$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.set_column_title(0, "Имя стола")
-				$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.set_column_title(1, "Игроков")
-				$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.set_column_title(2, "Статус")
-				await get_tree().create_timer(0.5).timeout
-				var rl = $UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.create_item()
-				if !lobby_list:
-					return
-				for l in lobby_list:
-					var item = $UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.create_item(rl)
-					item.set_text(0, str(l["name"]))
-					item.set_metadata(0, l["port"])
-					item.set_text(1, str(l["players_count"]))
-					item.set_text(2, str(l["status"]))
-					
-					item.set_text_alignment(0, 1)
-					item.set_text_alignment(1, 1)
-					item.set_text_alignment(2, 1)
-				
 			"profile" :
-				Nlist[12].visible = true
+				NodeL["profile_w"].visible = true
 			"settings" :
-				Nlist[13].visible = true
+				NodeL["settings_w"].visible = true
 			"autors" :
-				Nlist[14].visible = true
+				NodeL["autors_w"].visible = true
 			"rules" :
-				Nlist[15].visible = true
+				NodeL["rules_w"].visible = true
+			_ : pass
 		)
-	$UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/Create/Create_Button.pressed.connect(func():
-		var new_lobby_name = $UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/Create/lobby_name.text
-		var new_lobby_password = $UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/Create/lobby_pass.text
+	NodeL["lobby_create_button"].pressed.connect(func():
+		var new_lobby_name = NodeL["lobby_create_name"].text
+		var new_lobby_password = NodeL["lobby_create_pass"].text
 		if new_lobby_name.length() < 1:
 			return
 		var data = ["lobby_new_create", str(new_lobby_name), str(new_lobby_password), CLIENT.log_in_data["USERNAME"]]
 		send_ms(data)
-		$UI.visible = false
-		await get_tree().create_timer(10.0).timeout
+		NodeL["UI"].visible = false
+		await get_tree().create_timer(8.0).timeout
 		if CLIENT.flag["in_lobby"] == false:
-			$UI.visible = true
+			NodeL["UI"].visible = true
 		)
 
 
-func lobby_list_update(data):
-	lobby_list = data[1]
 
 func ded_connect():
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Dop/ded_settings.pressed.connect(func():
-		$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG.popup()
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Dop/ded_settings")
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Dop/ded_settings").pressed.connect(func():
+		NodeL["settings_w"].get_node("DED_DIALOG").popup()
 		)
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG.confirmed.connect(_ded_mode_set_ok)
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG/buttons/Dragon.color_changed.connect(_ded_mode_set_color.bind("Dragon"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG/buttons/Bear.color_changed.connect(_ded_mode_set_color.bind("Bear"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG/buttons/Bull.color_changed.connect(_ded_mode_set_color.bind("Bull"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG/buttons/Elephant.color_changed.connect(_ded_mode_set_color.bind("Elephant"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG/buttons/Lion.color_changed.connect(_ded_mode_set_color.bind("Lion"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/DED_DIALOG/buttons/Eagle.color_changed.connect(_ded_mode_set_color.bind("Eagle"))
+	NodeL["settings_w"].get_node("DED_DIALOG").confirmed.connect(_ded_mode_set_ok)
+	NodeL["settings_w"].get_node("DED_DIALOG/buttons/Dragon").color_changed.connect(_ded_mode_set_color.bind("Dragon"))
+	NodeL["settings_w"].get_node("DED_DIALOG/buttons/Bear").color_changed.connect(_ded_mode_set_color.bind("Bear"))
+	NodeL["settings_w"].get_node("DED_DIALOG/buttons/Bull").color_changed.connect(_ded_mode_set_color.bind("Bull"))
+	NodeL["settings_w"].get_node("DED_DIALOG/buttons/Elephant").color_changed.connect(_ded_mode_set_color.bind("Elephant"))
+	NodeL["settings_w"].get_node("DED_DIALOG/buttons/Lion").color_changed.connect(_ded_mode_set_color.bind("Lion"))
+	NodeL["settings_w"].get_node("DED_DIALOG/buttons/Eagle").color_changed.connect(_ded_mode_set_color.bind("Eagle"))
 
 func set_king_material():
 	king_material["M_BEAR"].albedo_color = CLIENT.logpass.SETTINGS["COLOR_DED"]["mBear"]
@@ -234,33 +264,39 @@ func _ded_mode_set_ok():
 	CLIENT.save_client_local_logpass()
 
 func log_in_save():
-	$UI/mainbox/mainbox2/Menu/Menu/Container/username.text = CLIENT.log_in_data["USERNAME"]
-	$UI/mainbox/mainbox2/Menu/Menu/Container/pass.text = CLIENT.log_in_data["PASSWORD"]
+	NodeL["lg_username"].text = CLIENT.log_in_data["USERNAME"]
+	NodeL["lg_pass"].text = CLIENT.log_in_data["PASSWORD"]
 
 func client_log_in(data):
-	Nlist[3].text = data[1]
+	NodeL["log_in_errors"].text = data[1]
 	if data[1] == "OK":
-		for i in Nlist.size():
-			if i < 4 and "visible" in Nlist[i]:
-				Nlist[i].visible = false
-			elif i > 3 and "visible" in Nlist[i]:
-				Nlist[i].visible = true
+		NodeL["lg_username"].visible = false
+		NodeL["lg_pass"].visible = false
+		NodeL["lg_button"].visible = false
+		NodeL["log_in_errors"].visible = false
+		
+		NodeL["log_in_errors"].visible = false
+		NodeL["lobby_list_b"].visible = true
+		NodeL["profile_b"].visible = true
+		NodeL["settings_b"].visible = true
+		NodeL["autors_b"].visible = true
+		NodeL["rules_b"].visible = true
 	else:
-		Nlist[0].editable = true
-		Nlist[1].editable = true
+		NodeL["lg_username"].editable = true
+		NodeL["lg_pass"].editable = true
 
 func audio_settings():
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/master.value = CLIENT.logpass.SETTINGS["S_Master"]
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/music.value = CLIENT.logpass.SETTINGS["S_Background"]
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/players.value = CLIENT.logpass.SETTINGS["S_Voice"]
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/effect.value = CLIENT.logpass.SETTINGS["S_Action"]
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/wind.value = CLIENT.logpass.SETTINGS["S_Veter"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/master").value = CLIENT.logpass.SETTINGS["S_Master"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/music").value = CLIENT.logpass.SETTINGS["S_Background"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/players").value = CLIENT.logpass.SETTINGS["S_Voice"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/effect").value = CLIENT.logpass.SETTINGS["S_Action"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/wind").value = CLIENT.logpass.SETTINGS["S_Veter"]
 	
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/master.value_changed.connect(Sound_edit.bind("Master"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/music.value_changed.connect(Sound_edit.bind("music"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/players.value_changed.connect(Sound_edit.bind("players"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/effect.value_changed.connect(Sound_edit.bind("effect"))
-	$UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/wind.value_changed.connect(Sound_edit.bind("wind"))
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/master").value_changed.connect(Sound_edit.bind("Master"))
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/music").value_changed.connect(Sound_edit.bind("music"))
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/players").value_changed.connect(Sound_edit.bind("players"))
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/effect").value_changed.connect(Sound_edit.bind("effect"))
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/wind").value_changed.connect(Sound_edit.bind("wind"))
 
 
 func Sound_edit(value, bus):
@@ -271,11 +307,11 @@ func Sound_edit(value, bus):
 		AudioServer.set_bus_mute(bus_index, false)
 		AudioServer.set_bus_volume_db(bus_index, value)
 	match bus:
-		"Master" : CLIENT.logpass.SETTINGS["S_Master"] = $UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/master.value
-		"music" : CLIENT.logpass.SETTINGS["S_Background"] = $UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/music.value
-		"players" : CLIENT.logpass.SETTINGS["S_Voice"] = $UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/players.value
-		"effect" : CLIENT.logpass.SETTINGS["S_Action"] = $UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/effect.value
-		"wind" : CLIENT.logpass.SETTINGS["S_Veter"] = $UI/mainbox/mainbox2/Window/Panel/Panel/settings/HBoxContainer/VBoxContainer2/Audio_value/wind.value
+		"Master" : CLIENT.logpass.SETTINGS["S_Master"] = NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/master").value
+		"music" : CLIENT.logpass.SETTINGS["S_Background"] = NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/music").value
+		"players" : CLIENT.logpass.SETTINGS["S_Voice"] = NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/players").value
+		"effect" : CLIENT.logpass.SETTINGS["S_Action"] = NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/effect").value
+		"wind" : CLIENT.logpass.SETTINGS["S_Veter"] = NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/wind").value
 	
 	CLIENT.save_client_local_logpass()
 
@@ -284,37 +320,142 @@ func Sound_edit(value, bus):
 
 func zanaves(n):
 	if n == 2:
-		$UI/mainbox/mainbox2/Window.set_meta("PV", true)
+		NodeL["right_p"].set_meta("PV", true)
 		if tween:
 			tween.kill()
 		tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property($Zanaves/SubViewport/World_dop/zanaves/karniz2, "position", Vector3(4.36, 3.71, 2.1), 1.5)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 2.0), 1.5)
 		await tween.finished
 	elif n == 1:
-		$UI/mainbox/mainbox2/Window.set_meta("PV", false)
+		NodeL["right_p"].set_meta("PV", false)
 		if tween:
 			tween.kill()
 		tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property($Zanaves/SubViewport/World_dop/zanaves/karniz2, "position", Vector3(4.36, 3.71, 5.36), 2)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 5.36), 2)
+	elif n == 3:
+		NodeL["right_p"].set_meta("PV", false)
+		if tween:
+			tween.kill()
+		tween = create_tween()
+		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 5.36), 5)
 	else:
-		$UI/mainbox/mainbox2/Window.set_meta("PV", false)
+		NodeL["right_p"].set_meta("PV", false)
 		if tween:
 			tween.kill()
 		tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property($Zanaves/SubViewport/World_dop/zanaves/karniz2, "position", Vector3(4.36, 3.71, 8.46), 1.5)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 8.46), 1.5)
+
+func lobby_tree_setup():
+	NodeL["lobby_tree"].columns = 3
+	NodeL["lobby_tree"].hide_root = true
+	NodeL["lobby_tree"].select_mode = Tree.SELECT_ROW
+	NodeL["lobby_tree"].set_column_titles_visible(true)
+	NodeL["lobby_tree"].set_column_title(0, "Имя стола")
+	NodeL["lobby_tree"].set_column_title(1, "Игроков")
+	NodeL["lobby_tree"].set_column_title(2, "Статус")
+	NodeL["lobby_tree"].item_activated.connect(lobby_select)
+	pass_edit = LineEdit.new()
+	pass_edit.secret = true
+	pass_edit.placeholder_text = "Пароль лобби"
+	pass_dialog = ConfirmationDialog.new()
+	pass_dialog.title = "Вход в лобби"
+	pass_dialog.add_child(pass_edit)
+	pass_dialog.confirmed.connect(func():
+		_join_lobby(pass_edit.text)
+		pass_edit.text = ""
+		)
+	add_child(pass_dialog)
+	error_dialog = AcceptDialog.new()
+	error_dialog.title = "Ошибка"
+	add_child(error_dialog)
 
 
+func lobby_list_update(data):
+	lobby_list = data[1]
+	rebuild_lobby_tree()
+
+func rebuild_lobby_tree():
+	NodeL["lobby_tree"].clear()
+	var root = NodeL["lobby_tree"].create_item()
+	for l in lobby_list:
+		var locked: bool = l.get("has_pass", false)
+		var item = NodeL["lobby_tree"].create_item(root)
+		item.set_text(0, str(l["name"]) + (" [пароль]" if locked else ""))
+		item.set_text(1, str(l["players_count"]))
+		item.set_text(2, str(l["status"]))
+		item.set_metadata(0, {
+			"port": l["port"],
+			"name": l["name"],
+			"status": l["status"],
+			"has_pass": locked,
+		})
+		for c in 3:
+			item.set_text_alignment(c, HORIZONTAL_ALIGNMENT_CENTER)
 
 func lobby_select():
-	var selected = $UI/mainbox/mainbox2/Window/Panel/Panel/lobby_list/VBoxContainer/List.get_selected()
-	if selected:
-		lobby_param["port"] = selected.get_metadata(0)
-		lobby_param["name"] = selected.get_text(0)
-		if selected.get_text(2) != "in_game":
-			$Window/window_func/lobby_panel/MarginContainer/Box/JOIN_LOBBY_PASSWORD.popup()
+	var item = NodeL["lobby_tree"].get_selected()
+	if item == null:
+		return
+	var info: Dictionary = item.get_metadata(0)
+	if info["status"] == "in_game":
+		lobby_join_error(["lobby_join_error", "Игра уже идёт"])
+		return
+	lobby_param["port"] = info["port"]
+	lobby_param["name"] = info["name"]
+	if info["has_pass"]:
+		pass_dialog.popup_centered(Vector2i(300, 100))
+		pass_edit.grab_focus()
+	else:
+		_join_lobby("")
+
+func _join_lobby(password: String):
+	send_ms(["lobby_join", lobby_param["port"], password])
+
+func lobby_join_error(data):
+	error_dialog.dialog_text = str(data[1])
+	error_dialog.popup_centered()
+
+func request_players_list() -> void:
+	send_ms(["!users_list"])
+
+
+func update_players_list() -> void:
+	var players_tree = NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree")
+	if players_tree == null:
+		return
+	players_tree.clear()
+	var root = players_tree.create_item()
+	for u in CLIENT.user:
+		var item = players_tree.create_item(root)
+		item.set_text(0, str(u.USERNAME))
+		item.set_text(1, str(u.SCOPE))
+		item.set_text(2, str(u.PART))
+		item.set_metadata(0, str(u.USERNAME))
+		for c in 3:
+			item.set_text_alignment(c, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

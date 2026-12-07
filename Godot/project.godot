@@ -20,6 +20,7 @@ boot_splash/bg_color=Color(0.039215688, 0.039215688, 0.039215688, 1)
 boot_splash/stretch_mode=0
 boot_splash/image="uid://bdp3tqdf3s3w6"
 config/icon="uid://bupnuvn0enm1x"
+config/tags=PackedStringArray("main")
 
 [audio]
 
@@ -44,13 +45,14 @@ gdscript/warnings/unused_signal=0
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=2
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/instance_log/plugin.cfg", "res://addons/limbo_console/plugin.cfg", "res://addons/script_splitter/plugin.cfg")
+enabled=PackedStringArray("res://addons/instance_log/plugin.cfg", "res://addons/limbo_console/plugin.cfg")
 
 [file_customization]
 

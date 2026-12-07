@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b0wkix5mlnrhi"
+path="res://.godot/imported/whistle.wav-37f0b4bc3ee8604934655f9204d48aad.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Human/whistle.wav"
+dest_files=["res://.godot/imported/whistle.wav-37f0b4bc3ee8604934655f9204d48aad.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

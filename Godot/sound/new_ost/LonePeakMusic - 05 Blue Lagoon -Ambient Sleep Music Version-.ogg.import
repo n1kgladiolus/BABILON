@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bxsd4tei7ygd8"
+path="res://.godot/imported/LonePeakMusic - 05 Blue Lagoon -Ambient Sleep Music Version-.ogg-00609fd12b33bd805e4ce0df8428f5c2.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/LonePeakMusic - 05 Blue Lagoon -Ambient Sleep Music Version-.ogg"
+dest_files=["res://.godot/imported/LonePeakMusic - 05 Blue Lagoon -Ambient Sleep Music Version-.ogg-00609fd12b33bd805e4ce0df8428f5c2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

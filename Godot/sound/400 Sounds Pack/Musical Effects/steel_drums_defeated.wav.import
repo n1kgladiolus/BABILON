@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cyklxna7s0roe"
+path="res://.godot/imported/steel_drums_defeated.wav-e134b8e7e2b2c67442d4e96cc7d3a492.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Musical Effects/steel_drums_defeated.wav"
+dest_files=["res://.godot/imported/steel_drums_defeated.wav-e134b8e7e2b2c67442d4e96cc7d3a492.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

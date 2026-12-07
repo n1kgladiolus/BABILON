@@ -69,6 +69,9 @@ func _on_server_disconnected() -> void:
 	print("[MAIN] Server disconnected")
 	main_disconnected.emit()
 
+func is_connected_to_main() -> bool:
+	return _api != null and _api.multiplayer_peer != null \
+		and _api.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
 
 func get_client_ids() -> Array:
 	var out: Array = []

@@ -1,6 +1,6 @@
 extends Node
 
-const LOBBY_PORT_START := 6770
+const LOBBY_PORT_START := 6771
 const LOBBY_PORT_END := 6969
 
 var lobbies := {}
@@ -12,7 +12,9 @@ var command_list: Dictionary = {
 	"client_log_in" : client_log_in,
 	"lobby_new_create" : lobby_new_create,
 	"lobby_list_update" : lobby_list_update,
-	"lobby_start_ok" : lobby_start_ok
+	"lobby_start_ok" : lobby_start_ok,
+	"lobby_join" : lobby_join,
+	
 	}
 
 var base_path = OS.get_executable_path().get_base_dir()
@@ -116,6 +118,7 @@ func lobby_list_update(sender_id, data):
 				"lobby_id": lobby_id,
 				"port": info["port"],
 				"name": info["name"],
+				"has_pass": info["password"] != "",
 				"leader" : info["lobby_leader"],
 				"status": info["status"],
 				"players_count": info["players_count"],
@@ -131,10 +134,11 @@ func lobby_new_create(sender_id, data):
 	var new_lobby_password = data[2]
 	var new_lobby_leader = data[3]
 	
-	args.append("--headless")
+	#args.append("--headless")
 	
 	if port == -1:
 		print("Нет свободных портов")
+		send_id(sender_id, ["lobby_connect_error"])
 		return
 	
 	if OS.has_feature("editor"):
@@ -146,24 +150,32 @@ func lobby_new_create(sender_id, data):
 		print("Запущено из релизной версии")
 		pass
 	
+	args.append("--log-file")
+	args.append("lobby_%d.log" % port)
 	args.append("--")
 	args.append("--server_game")
 	args.append("--port=" + str(port))
 	args.append("--lobby_name=" + str(new_lobby_name))
 	
-	
 	var pid = OS.create_process(path, args)
+	
 	await get_tree().create_timer(0.1).timeout
 	if pid > 0:
 		print("Новый экземпляр успешно запущен. PID: ", pid)
 	else:
 		print("Ошибка: не удалось запустить новый экземпляр.")
+		used_ports.erase(port)
+		used_ports.erase(port + 1)
+		send_id(sender_id, ["lobby_connect_error"])
 		return
+	
+	print("Новый экземпляр запущен. PID: ", pid)
 	
 	lobbies[pid] = {
 		"name" : str(new_lobby_name),
 		"password" : str(new_lobby_password),
 		"lobby_leader" : str(new_lobby_leader),
+		"leader_id": sender_id,
 		"port" : port,
 		"mod" : "casual",
 		"status" : "start",
@@ -171,15 +183,15 @@ func lobby_new_create(sender_id, data):
 		"players_user" : null,
 	}
 	
-	await get_tree().create_timer(3.0).timeout
-	if lobbies.has(pid) and lobbies[pid]["status"] == "ready":
-		data = ["lobby_connect", lobbies[pid]["port"], lobbies[pid]["name"]]
-		send_id(sender_id, data)
-		print("Подключаю лидера лобби...")
-	else:
-		data = ["lobby_connect_error"]
-		send_id(sender_id, data)
-		print("Ошибка подключения лидера лобби")
+	await get_tree().create_timer(30.0).timeout
+	
+	if lobbies.has(pid) and lobbies[pid]["status"] == "start":
+		print("Лобби не стартовало за 30с")
+		OS.kill(pid)
+		used_ports.erase(port)
+		used_ports.erase(port + 1)
+		lobbies.erase(pid)
+		send_id(sender_id, ["lobby_connect_error"])
 
 func find_free_port():
 	for port in range(LOBBY_PORT_START, LOBBY_PORT_END):
@@ -194,13 +206,35 @@ func find_free_port():
 	return -1
 
 func lobby_start_ok(sender_id, data):
-	print("Лобби запущено, порт: ", data[1])
-	for l in lobbies.keys():
-		if lobbies[l]["port"] == data[1]:
-			lobbies[l]["status"] = "ready"
-		
+	var port = int(data[1])
+	print("Лобби запущено, порт: ", port)
+	for pid in lobbies.keys():
+		var l = lobbies[pid]
+		if l["port"] == port and l["status"] == "start":
+			l["status"] = "ready"
+			l["server_peer_id"] = sender_id
+			print("Подключаю лидера лобби...")
+			send_id(l["leader_id"], ["lobby_connect", port, l["name"]])
+			return
 
-
+func lobby_join(sender_id, data):
+	if data.size() < 3:
+		return
+	var port = int(data[1])
+	var pw = str(data[2])
+	for pid in lobbies.keys():
+		var l = lobbies[pid]
+		if l["port"] != port:
+			continue
+		if l["status"] != "ready":
+			send_id(sender_id, ["lobby_join_error", "Лобби недоступно"])
+			return
+		if l["password"] != "" and l["password"] != pw:
+			send_id(sender_id, ["lobby_join_error", "Неверный пароль"])
+			return
+		send_id(sender_id, ["lobby_connect", port, l["name"]])
+		return
+	send_id(sender_id, ["lobby_join_error", "Лобби не найдено"])
 
 
 

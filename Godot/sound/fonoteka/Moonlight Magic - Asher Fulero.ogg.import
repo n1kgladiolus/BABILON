@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c83hkuba4esr7"
+path="res://.godot/imported/Moonlight Magic - Asher Fulero.ogg-1c6a13d37e3fc6c80299b056235cfe2b.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Moonlight Magic - Asher Fulero.ogg"
+dest_files=["res://.godot/imported/Moonlight Magic - Asher Fulero.ogg-1c6a13d37e3fc6c80299b056235cfe2b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

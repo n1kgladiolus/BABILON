@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://7531u84spw03"]
+
+[ext_resource type="PackedScene" uid="uid://ctm11ynd1db06" path="res://scn/game_scn/gex/table.tscn" id="1_87vhn"]
+[ext_resource type="PackedScene" uid="uid://n3va7dfticb1" path="res://object/ready/figura/king.tscn" id="2_oq6nf"]
+[ext_resource type="PackedScene" uid="uid://p71kjm0dw0ak" path="res://scn/game_scn/flag/flag_rat.tscn" id="3_slpa0"]
+[ext_resource type="ArrayMesh" uid="uid://dfyqch1g6ckjj" path="res://object/gex/gex_i_krug.res" id="4_i3re8"]
+[ext_resource type="PackedScene" uid="uid://bbxbfypf80p6b" path="res://object/ready/figura/lada_fan_ready.tscn" id="5_1he6j"]
+[ext_resource type="ArrayMesh" uid="uid://w4emgpmqsysi" path="res://object/gex/gex_i_minus.res" id="6_dwtoh"]
+[ext_resource type="Material" uid="uid://vl3yd4ettwfy" path="res://visual/material/establishment/mDragon.tres" id="7_jhtie"]
+[ext_resource type="Material" uid="uid://bo0jqaxiawbmx" path="res://visual/material/establishment/mEagle.tres" id="8_dgwfn"]
+[ext_resource type="ArrayMesh" uid="uid://k7w4fyjwpghy" path="res://object/gex/gex_i_kube.res" id="9_bdu4a"]
+[ext_resource type="Material" uid="uid://cbu2omv4k64ou" path="res://visual/material/establishment/mBull.tres" id="10_ofc3w"]
+[ext_resource type="Material" uid="uid://cxdrrha8twsjt" path="res://visual/material/establishment/mLion.tres" id="11_a2ugd"]
+[ext_resource type="Material" uid="uid://cdnvhv4aruyjq" path="res://visual/material/establishment/mElephant.tres" id="11_oq6nf"]
+[ext_resource type="PackedScene" uid="uid://wyx118cc734h" path="res://object/ready/figura/kon.tscn" id="12_y4pf5"]
+[ext_resource type="PackedScene" uid="uid://cmi4yu2pxnttk" path="res://object/ready/figura/slon_fan.tscn" id="13_15i6d"]
+[ext_resource type="ArrayMesh" uid="uid://b3k4sllgjbaw5" path="res://object/gex/gex_i_treug.res" id="14_ykvr4"]
+[ext_resource type="PackedScene" uid="uid://c8qsp6um1vsyq" path="res://object/ready/figura/peshk.tscn" id="15_ycsye"]
+[ext_resource type="ArrayMesh" uid="uid://b3qk1sc63exyp" path="res://object/gex/gex_i_plus.res" id="16_mqjti"]
+[ext_resource type="PackedScene" uid="uid://dg4dvnrcuatob" path="res://object/ready/figura/kon_fan.tscn" id="17_rx8hg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bv0ed"]
+size = Vector3(0.035, 0.035, 0.035)
+
+[node name="Mem1" type="Node3D" unique_id=1160445731]
+transform = Transform3D(0.49999994, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.49999994, 0, 0, 0)
+
+[node name="TABLE" parent="." unique_id=437054224 instance=ExtResource("1_87vhn")]
+visible = false
+
+[node name="gex" type="Node3D" parent="." unique_id=1269462213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+
+[node name="GexIMinus" type="MeshInstance3D" parent="gex" unique_id=828884865]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -0.7699999, 0.17999999, -0.57000005)
+mesh = ExtResource("6_dwtoh")
+
+[node name="GexIKube" type="MeshInstance3D" parent="gex" unique_id=1371548386]
+transform = Transform3D(1.0000004, 0, -2.0861626e-07, 0, 1, 0, 2.0861626e-07, 0, 1.0000004, -0.7600003, 0.17999999, -0.1900001)
+mesh = ExtResource("9_bdu4a")
+
+[node name="GexIMinus2" type="MeshInstance3D" parent="gex" unique_id=1421156023]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.11, 0.23999998, -0.57)
+mesh = ExtResource("6_dwtoh")
+
+[node name="GexITreug" type="MeshInstance3D" parent="gex" unique_id=1347534036]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0.22, 0.3, 0)
+mesh = ExtResource("14_ykvr4")
+
+[node name="GexIPlus" type="MeshInstance3D" parent="gex" unique_id=212551093]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.17999999, 0.76)
+mesh = ExtResource("16_mqjti")
+
+[node name="GexIPlus2" type="MeshInstance3D" parent="gex" unique_id=1528801340]
+transform = Transform3D(0.5000001, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.5000001, 0.109209225, 0.17999999, 1.329003)
+mesh = ExtResource("16_mqjti")
+
+[node name="GexIPlus3" type="MeshInstance3D" parent="gex" unique_id=410127674]
+transform = Transform3D(1, 0, -1.2665987e-07, 0, 1, 0, 1.2665987e-07, 0, 1, -0.0007907711, 0.17999999, 1.5190029)
+mesh = ExtResource("16_mqjti")
+
+[node name="GexIKrug" type="MeshInstance3D" parent="gex" unique_id=627873274]
+transform = Transform3D(-0.5000001, 0, 0.86602557, 0, 1, 0, -0.86602557, 0, -0.5000001, 0.98863477, 0.17999999, -0.57236564)
+mesh = ExtResource("4_i3re8")
+
+[node name="cute_cube5" type="Node3D" parent="." unique_id=1134469759]
+transform = Transform3D(0.9961947, 0, 0.08715579, 0, 1, 0, -0.08715579, 0, 0.9961947, -0.5560442, 0.21999995, -0.19526552)
+
+[node name="cube2" type="MeshInstance3D" parent="cute_cube5" unique_id=1652149752]
+transform = Transform3D(0.9063078, 0, -0.42261833, 0, 1, 0, 0.42261833, 0, 0.9063078, 0.13523147, 0.019999996, -0.16885638)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("7_jhtie")
+
+[node name="cube3" type="MeshInstance3D" parent="cute_cube5" unique_id=1728765664]
+transform = Transform3D(-0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.9659258, 0.250539, 0.019999996, -0.33945584)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("7_jhtie")
+
+[node name="cube4" type="MeshInstance3D" parent="cute_cube5" unique_id=124935789]
+transform = Transform3D(-0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.9659258, 0.7836298, 0.019999996, -0.12216708)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("7_jhtie")
+
+[node name="cube5" type="MeshInstance3D" parent="cute_cube5" unique_id=1418035877]
+transform = Transform3D(-0.90630776, 0, -0.42261833, 0, 1, 0, 0.42261833, 0, -0.90630776, 0.57442886, 0.019999996, -0.14046979)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("7_jhtie")
+
+[node name="cube6" type="MeshInstance3D" parent="cute_cube5" unique_id=2072167199]
+transform = Transform3D(-0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.9659258, 0.053914696, -0.03999999, -0.38677287)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("7_jhtie")
+
+[node name="cube7" type="MeshInstance3D" parent="cute_cube5" unique_id=769145965]
+transform = Transform3D(-0.9396926, 0, -0.34202003, 0, 1, 0, 0.34202003, 0, -0.9396926, -0.30222285, -0.03999999, -0.21716696)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("8_dgwfn")
+
+[node name="cube8" type="MeshInstance3D" parent="cute_cube5" unique_id=2071406915]
+transform = Transform3D(-0.8660253, 0, 0.49999994, 0, 1, 0, -0.49999994, 0, -0.8660253, 0.8417892, 0.020000026, 0.47517502)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("10_ofc3w")
+
+[node name="cube9" type="MeshInstance3D" parent="cute_cube5" unique_id=344748702]
+transform = Transform3D(-0.99619454, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, -0.99619454, 0.5481691, -0.03999999, 1.1923134)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("11_a2ugd")
+
+[node name="cube10" type="MeshInstance3D" parent="cute_cube5" unique_id=1375962672]
+transform = Transform3D(0.57357615, 0, 0.8191515, 0, 1, 0, -0.8191515, 0, 0.57357615, 0.32465687, -0.03999999, 1.547454)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("11_a2ugd")
+
+[node name="cube11" type="MeshInstance3D" parent="cute_cube5" unique_id=312686839]
+transform = Transform3D(-0.98480755, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, -0.98480755, 0.35889205, -0.03999999, 1.1757538)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("11_a2ugd")
+
+[node name="cube12" type="MeshInstance3D" parent="cute_cube5" unique_id=287299533]
+transform = Transform3D(0.34202003, 0, 0.9396925, 0, 1, 0, -0.9396925, 0, 0.34202003, 0.43363643, -0.03999999, 1.3918151)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("11_a2ugd")
+
+[node name="cube13" type="MeshInstance3D" parent="cute_cube5" unique_id=1860488118]
+transform = Transform3D(0.34202003, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202003, 1.4488671, -0.03999999, -0.058084384)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("11_oq6nf")
+
+[node name="cube14" type="MeshInstance3D" parent="cute_cube5" unique_id=275070916]
+transform = Transform3D(0.3420203, 0, -0.93969256, 0, 1, 0, 0.93969256, 0, 0.3420203, 1.356322, -0.03999999, -0.25717068)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("11_oq6nf")
+
+[node name="cube" type="MeshInstance3D" parent="cute_cube5" unique_id=488146775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_bv0ed")
+surface_material_override/0 = ExtResource("7_jhtie")
+
+[node name="king" parent="." unique_id=1001686387 instance=ExtResource("2_oq6nf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28000003, 0)
+
+[node name="flag_rat" parent="king" unique_id=503093944 instance=ExtResource("3_slpa0")]
+
+[node name="other" type="Node3D" parent="." unique_id=2000956843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+
+[node name="GexIKrug" type="MeshInstance3D" parent="other" unique_id=221541002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = ExtResource("4_i3re8")
+
+[node name="lada_fan_ready" parent="other" unique_id=2052340190 instance=ExtResource("5_1he6j")]
+transform = Transform3D(-0.49999994, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.49999994, -0.77, 0.18, -0.57000005)
+
+[node name="kon" parent="other" unique_id=1717178198 instance=ExtResource("12_y4pf5")]
+transform = Transform3D(-0.9961947, 0, 0.08715581, 0, 1, 0, -0.08715581, 0, -0.9961947, 0.11, 0.24000001, -0.58)
+
+[node name="slon_fan" parent="other" unique_id=1384428035 instance=ExtResource("13_15i6d")]
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, 0.22999999, 0.29999998, -0.010000005)
+
+[node name="peshk" parent="other" unique_id=1572225267 instance=ExtResource("15_ycsye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17999999, 0.76)
+
+[node name="peshk2" parent="other" unique_id=505244072 instance=ExtResource("15_ycsye")]
+transform = Transform3D(-0.50000006, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.50000006, 0.109209225, 0.17999999, 1.329003)
+
+[node name="king2" parent="other" unique_id=1897286706 instance=ExtResource("2_oq6nf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 1.52)
+
+[node name="kon_fan" parent="other" unique_id=1304186343 instance=ExtResource("17_rx8hg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.17999999, -0.19000001)
+
+[node name="peshk3" parent="other" unique_id=1919552923 instance=ExtResource("15_ycsye")]
+transform = Transform3D(0.5, 0, 0.8660255, 0, 1, 0, -0.8660255, 0, 0.5, 0.9936347, 0.17999999, -0.58102566)

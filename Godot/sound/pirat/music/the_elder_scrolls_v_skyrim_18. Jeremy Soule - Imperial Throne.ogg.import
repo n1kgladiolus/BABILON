@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bda0h3ewlhk4s"
+path="res://.godot/imported/the_elder_scrolls_v_skyrim_18. Jeremy Soule - Imperial Throne.ogg-cd74f9412e9f758ef20ed44b41ddea1c.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/pirat/music/the_elder_scrolls_v_skyrim_18. Jeremy Soule - Imperial Throne.ogg"
+dest_files=["res://.godot/imported/the_elder_scrolls_v_skyrim_18. Jeremy Soule - Imperial Throne.ogg-cd74f9412e9f758ef20ed44b41ddea1c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

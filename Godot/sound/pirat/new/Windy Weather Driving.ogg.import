@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cbnb1yp6a554d"
+path="res://.godot/imported/Windy Weather Driving.ogg-cd65f7778c06ead9e54e9555a94d7591.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/pirat/new/Windy Weather Driving.ogg"
+dest_files=["res://.godot/imported/Windy Weather Driving.ogg-cd65f7778c06ead9e54e9555a94d7591.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

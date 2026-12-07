@@ -32,7 +32,7 @@ var log_in_data: Dictionary[String, String] = {
 	}
 
 var command_list: Dictionary = {
-	
+	"lobby_connect" : lobby_connect,
 	}
 
 
@@ -40,6 +40,7 @@ func _ready() -> void:
 	NET = R.NET
 	if has_node("/root/RUN"):
 		RUN = get_node("/root/RUN")
+		RUN.add_child(preload("res://scn/AUDIO.tscn").instantiate())
 	if RUN:
 		conn_signal()
 	
@@ -85,7 +86,7 @@ func command(data: Array):
 			RUN.get_node("MENU").command_list[data[0]].call(data)
 	if RUN.has_node("GAME"):
 		if data[0] in RUN.get_node("GAME").command_list:
-			RUN.get_node("MENU").command_list[data[0]].call(data)
+			RUN.get_node("GAME").command_list[data[0]].call(data)
 
 
 func send_ms(data: Array):
@@ -123,10 +124,12 @@ func conn_signal():
 		)
 	
 	NET.get_node("net_game").game_connected.connect(func():
-		if !RUN.has_node("LOBBY"):
-			RUN.add_child(preload("res://scn/LOBBY.tscn").instantiate())
+		flag["in_lobby"] = true
+		#if !RUN.has_node("LOBBY"):
+			#RUN.add_child(preload("res://scn/LOBBY.tscn").instantiate())
 		)
 	NET.get_node("net_game").game_disconnected.connect(func():
+		flag["in_lobby"] = false
 		if RUN.has_node("LOBBY"):
 			RUN.get_node("LOBBY").queue_free()
 		if RUN.has_node("GAME"):
@@ -143,22 +146,29 @@ func conn_signal():
 
 
 func user_list_update(data):
+	if data.size() < 2:
+		return
 	var serialized = data[1]
 	user.clear()
 	for d in serialized:
 		user.append(AccData.from_dict(d))
 	print("Получено пользователей: ", user.size())
-	if user.size() > 0:
-		pass
+	if RUN and RUN.has_node("MENU"):
+		RUN.get_node("MENU").update_players_list()
+		RUN.get_node("MENU").refresh_own_profile()
 
 func update_avatar(data):
+	if data.size() < 3:
+		return
 	var username = data[1]
 	var avatar_b64 = data[2]
 	if !avatar_b64 == null:
 		for u in user:
 			if u.USERNAME == username:
 				u.avatar = AccData.avatar_from_base64(avatar_b64)
-				return
+				break
+	if RUN and RUN.has_node("MENU"):
+		RUN.get_node("MENU").on_avatar_updated(username)
 
 func check_avatar(leader_name):
 	var data = ["!request_avatar", leader_name]
@@ -183,7 +193,10 @@ func send_avatar_to_server(avatar_texture):
 	send_ms(data)
 
 
-
+func lobby_connect(data):
+	var port = data[1]
+	NET.get_node("net_game").setup("client", {"url": "ws://188.168.138.144:"+str(port)})
+	NET.get_node("net_voice").setup("client", {"url": "ws://188.168.138.144:"+str(port+1)})
 
 
 

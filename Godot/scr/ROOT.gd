@@ -3,12 +3,16 @@ extends Node
 @export var version = ProjectSettings.get_setting("application/config/version", "0.0.1")
 @export var mode := "" #CLIENT, SERVER, SERVER_GAME
 
+var debag_local: bool = false
+var debag_alloff: bool = false
 
 var NET:  Node
 
 
 
 func _ready() -> void:
+	if debag_alloff:
+		return
 	OS.add_logger(preload("res://addons/log/custom_log.gd").new())
 	print("Hello Programm!")
 	await get_tree().process_frame
@@ -17,10 +21,10 @@ func _ready() -> void:
 
 func start():
 	var args := OS.get_cmdline_user_args()
-	if "--SERVER" in args:
+	if "--server" in args:
 		mode = "SERVER"
 		IL.set_role_id("server")
-	elif "--SERVER_GAME" in args:
+	elif "--server_game" in args:
 		mode = "SERVER_GAME"
 		IL.set_role_id("server_game")
 	else:
@@ -51,7 +55,7 @@ func _boot(args):
 			for a in args:
 				if a.begins_with("--port="):
 					port = a.get_slice("=", 1).to_int()
-			NET.get_node("net_main").setup("client", {"url": "ws://188.168.138.144:6767"})
+			NET.get_node("net_main").setup("client", {"url": "ws://127.0.0.1:6767"})
 			await get_tree().process_frame
 			NET.get_node("net_game").setup("server", {"port": port})
 			NET.get_node("net_voice").setup("server", {"port": port+1})
@@ -61,7 +65,10 @@ func _boot(args):
 		"CLIENT":
 			get_tree().root.add_child(preload("res://scn/game_scn/post_proccess.tscn").instantiate())
 			await get_tree().process_frame
-			NET.get_node("net_main").setup("client", {"url": "ws://188.168.138.144:6767"})
+			if debag_local:
+				NET.get_node("net_main").setup("client", {"url": "ws://127.0.0.1:6767"})
+			else:
+				NET.get_node("net_main").setup("client", {"url": "ws://188.168.138.144:6767"})
 			var c := preload("res://scr/CLIENT.gd").new()
 			c.name = "CLIENT"
 			get_tree().root.add_child(c)

@@ -3,9 +3,9 @@ class_name VoiceManager
 
 @export var voice: VoiceNet
 @export var game: GameNet
-@export var mic: Node                 # инстанс two_voip_mic.gd (микрофон локального игрока)
-@export var players_container: Control   # VBoxContainer (или любой Container), куда добавляются плашки
-@export var player_row_scene: PackedScene # PlayerRow.tscn (см. player_row.gd)
+@export var mic: Node
+@export var players_container: Control
+@export var player_row_scene: PackedScene
 
 const SpeakerScript := preload("res://addons/twovoip/voiphelper/two_voip_speaker.gd")
 

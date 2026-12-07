@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c275my0cj3tg4"
+path="res://.godot/imported/select_3.wav-dc9c0b2e08cce589d19f5040e0379458.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/UI/select_3.wav"
+dest_files=["res://.godot/imported/select_3.wav-dc9c0b2e08cce589d19f5040e0379458.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

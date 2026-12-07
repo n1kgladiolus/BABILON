@@ -20,31 +20,36 @@ func _ready() -> void:
 		get_tree().quit()
 	var dead_timer = Timer.new()
 	dead_timer.name = "dead_timer"
-	dead_timer.wait_time = 20
+	dead_timer.wait_time = 60
 	dead_timer.one_shot = false
 	dead_timer.autostart = true
 	dead_timer.timeout.connect(func():
 		if count_user == 0:
-			print("игроков нет, конец")
+			print("игроков нет, пiздец")
 			get_tree().quit()
 		)
 	await get_tree().process_frame
 	RUN.add_child(dead_timer)
-	var data = ["lobby_start_ok", port]
-	send_main_server(data)
-	NET.get_node("net_game").peer_connected.connect(func():
+	
+	NET.get_node("net_game").peer_connected.connect(func(id):
 		count_user += 1
 		)
-	NET.get_node("net_game").peer_disconnected.connect(func():
+	NET.get_node("net_game").peer_disconnected.connect(func(id):
 		count_user -= 1
 		)
+	
+	var main = NET.get_node("net_main")
+	if not main.is_connected_to_main():
+		await main.main_connected
+	var data = ["lobby_start_ok", port]
+	send_main_server(data)
 
 func _process(delta: float) -> void:
 	pass
 
 func send_main_server(data: Array):
 	if R.NET.has_node("net_main"):
-		R.NET.get_node("net_main").to_server.rpc(data)
+		R.NET.get_node("net_main").to_server.rpc_id(1, data)
 
 func send_all(data: Array):
 	if R.NET.has_node("net_game"):

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bchhpv8ypkg6e"
+path="res://.godot/imported/Rapid Unscheduled Disassembly - The Grey Room _ Density & Time.ogg-f8c103ba3b19f4f1209a314cdb8d219b.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Rapid Unscheduled Disassembly - The Grey Room _ Density & Time.ogg"
+dest_files=["res://.godot/imported/Rapid Unscheduled Disassembly - The Grey Room _ Density & Time.ogg-f8c103ba3b19f4f1209a314cdb8d219b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

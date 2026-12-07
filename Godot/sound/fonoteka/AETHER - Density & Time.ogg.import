@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0tyqvl8l8ckj"
+path="res://.godot/imported/AETHER - Density & Time.ogg-2b95f9dfafe6abddcdddaba5cc7b510f.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/AETHER - Density & Time.ogg"
+dest_files=["res://.godot/imported/AETHER - Density & Time.ogg-2b95f9dfafe6abddcdddaba5cc7b510f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

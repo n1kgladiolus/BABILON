@@ -24,6 +24,8 @@ var up_lock: bool = false
 
 @onready var ui_node: Control = $ui_node
 
+@onready var camera: Node3D = $"../CAMERA"
+
 
 func _ready() -> void:
 	peshk.mouse_entered.connect(help_entered.bind("peshk"))
@@ -66,6 +68,10 @@ func _ready() -> void:
 	
 	$ui_node/UP_PANEL/UP_PANEL/lock_b.toggled.connect(func(mode):
 		up_lock = mode
+		)
+	
+	$ui_node/UP_PANEL/UP_PANEL/ramka/Margin/box/chat/box/input.editing_toggled.connect(func(toggled):
+		camera.cam_block = toggled
 		)
 
 func _process(delta: float) -> void:

@@ -69,7 +69,7 @@ func _ready() -> void:
 	if sky_mesh and sky_mesh.mesh:
 		_sky_material = sky_mesh.mesh.surface_get_material(0)
 	await get_tree().create_timer(1).timeout
-	buttons_con()
+	#buttons_con()
 	
 	LimboConsole.register_command(phase_set, "phase_set", "Меняет время суток: day, evening, night, morning")
 	LimboConsole.add_argument_autocomplete_source("phase_set", 0, func()->Array:
@@ -128,8 +128,8 @@ func start_full_cycle(step_duration: float = 20.0) -> void:
 
 
 
-func buttons_con():
-	$day.pressed.connect(func(): to_day(8))
-	$eveng.pressed.connect(func(): to_evening(8))
-	$night.pressed.connect(func(): to_night(8))
-	$morn.pressed.connect(func(): to_morning(8))
+#func buttons_con():
+	#$day.pressed.connect(func(): to_day(8))
+	#$eveng.pressed.connect(func(): to_evening(8))
+	#$night.pressed.connect(func(): to_night(8))
+	#$morn.pressed.connect(func(): to_morning(8))

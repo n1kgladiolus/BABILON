@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://4kqurjjsqmoi"
+path="res://.godot/imported/Icelandic Arpeggios - DivKid.ogg-939a4623d89a5f80af21149e53306802.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Icelandic Arpeggios - DivKid.ogg"
+dest_files=["res://.godot/imported/Icelandic Arpeggios - DivKid.ogg-939a4623d89a5f80af21149e53306802.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dmd1ls8cgvnn3"
+path="res://.godot/imported/synth_bass_defeated.wav-d503bc8be71901b3bae0a92de103b15c.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Musical Effects/synth_bass_defeated.wav"
+dest_files=["res://.godot/imported/synth_bass_defeated.wav-d503bc8be71901b3bae0a92de103b15c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

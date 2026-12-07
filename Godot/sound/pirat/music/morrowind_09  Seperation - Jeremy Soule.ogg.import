@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://delrfqqhq8blt"
+path="res://.godot/imported/morrowind_09  Seperation - Jeremy Soule.ogg-f8668c3439f8d979ab3f734bb630f28e.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/pirat/music/morrowind_09  Seperation - Jeremy Soule.ogg"
+dest_files=["res://.godot/imported/morrowind_09  Seperation - Jeremy Soule.ogg-f8668c3439f8d979ab3f734bb630f28e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

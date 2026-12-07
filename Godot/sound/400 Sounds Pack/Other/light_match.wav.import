@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://beeumvjnd0x0q"
+path="res://.godot/imported/light_match.wav-622611463d69bb0eba2cd9f3e9ec102d.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Other/light_match.wav"
+dest_files=["res://.godot/imported/light_match.wav-622611463d69bb0eba2cd9f3e9ec102d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
