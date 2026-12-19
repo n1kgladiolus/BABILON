@@ -10,7 +10,7 @@ extends Resource
 	"Prolog" : false,
 	"S_Master" : 0,
 	"S_Background" : -14,
-	"S_Action" : -8,
+	"S_Effect" : -8,
 	"S_Voice" : 0,
 	"S_Veter" : -5,
 	"PTT_BUTTON_NAME" : "ALT",

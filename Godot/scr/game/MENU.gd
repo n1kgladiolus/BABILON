@@ -28,13 +28,19 @@ extends Node
 	
 	"world" : $World,
 	"menu_cam" : $Menu_cam,
-	"popupPanel" : $PopupPanel,
+	"popup_panel" : $PopupPanel,
+	"ava_dialog" : $AvaDialog,
 	
 	"lobby_tree" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer/List,
 	"lobby_create_button" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer2/Create/lobby_create_button,
 	"lobby_create_name" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer2/Create/lobby_name,
 	"lobby_create_pass" : $UI_MENU/right/back/lobby_list/VBoxContainer/MarginContainer2/Create/lobby_pass,
 	
+	"mic" : $UI_MENU/right/back/settings/HBoxContainer/VBoxContainer/mic,
+	"devace" : $UI_MENU/right/back/settings/HBoxContainer/VBoxContainer/use_devace,
+	"ptt" : $UI_MENU/right/back/settings/HBoxContainer/VBoxContainer/ptt,
+	"vox" : $UI_MENU/right/back/settings/HBoxContainer/VBoxContainer/vox,
+	"FeedbackDisplay" : $UI_MENU/right/back/settings/HBoxContainer/VBoxContainer/FeedbackDisplay,
 	}
 
 
@@ -67,12 +73,12 @@ extends Node
 	} 
 
 var tween
-var lobby_list
 
 var pass_dialog: ConfirmationDialog
 var pass_edit: LineEdit
 var error_dialog: AcceptDialog
 
+var users
 
 var lobby_param: Dictionary = {
 	"name" : null,
@@ -85,12 +91,18 @@ var command_list: Dictionary = {
 	"lobby_list_update" : lobby_list_update,
 	"lobby_connect_error" : func(_d): NodeL["UI"].visible = true,
 	"lobby_join_error" : lobby_join_error,
+	"in_lobby_update" : in_lobby_update,
+	"you_lobby_leader" : you_lobby_leader,
+	"coop_error" : coop_error,
+	"START" : START,
 	}
 
 
 var NET
 var RUN
 var CLIENT
+var GAME
+var AUDIO
 
 func _ready() -> void:
 	if R.debag_alloff:
@@ -104,12 +116,13 @@ func _ready() -> void:
 	NodeL["world"].get_node("environment").to_night(0)
 	buttons()
 	lobby_tree_setup()
+	players_list_setup()
 	set_king_material()
 	audio_settings()
 	ded_connect()
 	zanaves(3)
-
-
+	Lb_conn()
+	voip_settings()
 
 func _process(delta: float) -> void:
 	pass
@@ -118,6 +131,9 @@ func send_ms(data: Array):
 	if NET.has_node("net_main"):
 		NET.get_node("net_main").to_server.rpc_id(1, data)
 
+func send_gs(data: Array):
+	if NET.has_node("net_game"):
+		NET.get_node("net_game").to_server.rpc_id(1, data)
 
 func debug_buttons():
 	await get_tree().process_frame
@@ -176,7 +192,6 @@ func buttons():
 	NodeL["exit_b"].pressed.connect(func():
 		get_tree().quit()
 		)
-	
 	for b in NodeL["profile_b"].button_group.get_buttons():
 		b.toggled.connect(func(mod):
 			if NodeL["profile_b"].button_group.get_pressed_button() == null:
@@ -186,7 +201,6 @@ func buttons():
 				await zanaves(2)
 				NodeL["right_p"].visible = NodeL["right_p"].get_meta("PV")
 			)
-	
 	NodeL["profile_b"].button_group.pressed.connect(func(button):
 		for w in NodeL["right_p"].get_node("back").get_children():
 			if w.is_in_group("right_w") and w.name != button.name:
@@ -196,10 +210,10 @@ func buttons():
 				NodeL["lobby_in_w"].visible = true
 			"lobby_list":
 				NodeL["lobby_list_w"].visible = true
-				var data = ["lobby_list_update"]
-				send_ms(data)
+				send_ms(["lobby_list_update"])
 			"profile" :
 				NodeL["profile_w"].visible = true
+				send_ms(["users_list_update"])
 			"settings" :
 				NodeL["settings_w"].visible = true
 			"autors" :
@@ -220,8 +234,89 @@ func buttons():
 		if CLIENT.flag["in_lobby"] == false:
 			NodeL["UI"].visible = true
 		)
+	NodeL["profile_w"].get_node("Tab/profile/main/avatar/ava_edit").pressed.connect(func():
+		NodeL["ava_dialog"].popup()
+		)
+	NodeL["ava_dialog"].file_selected.connect(func(path: String):
+		var ava_image = Image.load_from_file(path)
+		if ava_image == null:
+			print("Ошибка загрузки изображения")
+			return
+		ava_image.resize(128, 128, Image.INTERPOLATE_LANCZOS)
+		var ava_texture = ImageTexture.create_from_image(ava_image)
+		CLIENT.send_avatar_to_server(ava_texture)
+		)
+	NodeL["popup_panel"].get_node("Panel_d2/MarginContainer/VBoxContainer/Button").pressed.connect(func():NodeL["popup_panel"].hide())
 
+func on_avatar_updated(username, avatar_b64):
+	#print("TEEEEEEEST")
+	if username == CLIENT.log_in_data["USERNAME"]:
+		if avatar_b64 != null:
+			NodeL["profile_w"].get_node("Tab/profile/main/avatar").texture = avatar_b64
+		else:
+			NodeL["profile_w"].get_node("Tab/profile/main/avatar").texture = preload("res://image/other/Icon.png")
+	if (NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree").get_selected() != null) and (username == str(NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree").get_selected().get_metadata(0))):
+		if avatar_b64 != null:
+			NodeL["profile_w"].get_node("Tab/players_list/MarginContainer2/main/avatar").texture = avatar_b64
+		else:
+			NodeL["profile_w"].get_node("Tab/players_list/MarginContainer2/main/avatar").texture = preload("res://image/other/Icon.png")
 
+func players_list_setup():
+	var players_tree = NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree")
+	players_tree.columns = 3
+	players_tree.hide_root = true
+	players_tree.select_mode = Tree.SELECT_ROW
+	players_tree.set_column_titles_visible(true)
+	players_tree.set_column_title(0, "Игрок")
+	players_tree.set_column_title(1, "Рейтинг")
+	players_tree.set_column_title(2, "Партий")
+	players_tree.item_selected.connect(player_selected)
+
+func players_list_update():
+	var you_profile = NodeL["profile_w"].get_node("Tab/profile")
+	var players_tree = NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree")
+	players_tree.clear()
+	var root = players_tree.create_item()
+	
+	var sorted_users = CLIENT.user.duplicate()
+	sorted_users.sort_custom(func(a, b): return int(a.SCOPE) > int(b.SCOPE))
+	
+	for u in sorted_users:
+		if CLIENT.log_in_data["USERNAME"] == str(u.USERNAME):
+			you_profile.get_node("main/username").text = str(u.USERNAME)
+			you_profile.get_node("main/clan").text = "Клан:\n%s" % (u.CLAN if u else "")
+			you_profile.get_node("dop/stats/HBoxContainer/scope").text = str(u.SCOPE)
+			you_profile.get_node("dop/stats/HBoxContainer2/part_play").text = str(u.PART)
+			you_profile.get_node("dop/stats/HBoxContainer3/wins").text = str(u.WINS)
+			
+		var item = players_tree.create_item(root)
+		item.set_text(0, str(u.USERNAME))
+		item.set_text(1, str(u.SCOPE))
+		item.set_text(2, str(u.PART))
+		item.set_metadata(0, str(u.USERNAME))
+		for c in 3:
+			item.set_text_alignment(c, HORIZONTAL_ALIGNMENT_CENTER)
+
+func player_selected():
+	var players_tree = NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree")
+	var main = NodeL["profile_w"].get_node("Tab/players_list/MarginContainer2/main")
+	var item = players_tree.get_selected()
+	if item == null:
+		return
+	var uname = str(item.get_metadata(0))
+	var u = _find_user(uname)
+	#print("Выбран юзер ", uname)
+	send_ms(["request_avatar", uname])
+	main.get_node("username").text = uname
+	main.get_node("rang").text = "Рейтинг: %s" % (u.SCOPE if u else 0)
+	main.get_node("part_play").text = "Партий: %s" % (u.PART if u else 0)
+	main.get_node("clan").text = "Клан:\n%s" % (u.CLAN if u else "")
+
+func _find_user(player_name: String) -> AccData:
+	for u in CLIENT.user:
+		if u.USERNAME == player_name:
+			return u
+	return null
 
 func ded_connect():
 	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Dop/ded_settings")
@@ -286,18 +381,26 @@ func client_log_in(data):
 		NodeL["lg_pass"].editable = true
 
 func audio_settings():
-	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/master").value = CLIENT.logpass.SETTINGS["S_Master"]
-	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/music").value = CLIENT.logpass.SETTINGS["S_Background"]
-	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/players").value = CLIENT.logpass.SETTINGS["S_Voice"]
-	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/effect").value = CLIENT.logpass.SETTINGS["S_Action"]
-	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/wind").value = CLIENT.logpass.SETTINGS["S_Veter"]
-	
 	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/master").value_changed.connect(Sound_edit.bind("Master"))
 	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/music").value_changed.connect(Sound_edit.bind("music"))
 	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/players").value_changed.connect(Sound_edit.bind("players"))
 	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/effect").value_changed.connect(Sound_edit.bind("effect"))
 	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/wind").value_changed.connect(Sound_edit.bind("wind"))
+	
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/master").value = CLIENT.logpass.SETTINGS["S_Master"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/music").value = CLIENT.logpass.SETTINGS["S_Background"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/players").value = CLIENT.logpass.SETTINGS["S_Voice"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/effect").value = CLIENT.logpass.SETTINGS["S_Effect"]
+	NodeL["settings_w"].get_node("HBoxContainer/VBoxContainer2/Audio_value/wind").value = CLIENT.logpass.SETTINGS["S_Veter"]
 
+func voip_settings():
+	await get_tree().create_timer(5.0).timeout
+	AUDIO = get_node("/root/RUN/AUDIO")
+	if AUDIO:
+		AUDIO.add_child(preload("res://scn/voip/VoiceManager.tscn").instantiate())
+	else:
+		print("попытка войса")
+		voip_settings()
 
 func Sound_edit(value, bus):
 	var bus_index = AudioServer.get_bus_index(bus)
@@ -315,9 +418,6 @@ func Sound_edit(value, bus):
 	
 	CLIENT.save_client_local_logpass()
 
-
-
-
 func zanaves(n):
 	if n == 2:
 		NodeL["right_p"].set_meta("PV", true)
@@ -333,21 +433,21 @@ func zanaves(n):
 			tween.kill()
 		tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 5.36), 2)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 7.4), 1.5)
 	elif n == 3:
 		NodeL["right_p"].set_meta("PV", false)
 		if tween:
 			tween.kill()
 		tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 5.36), 5)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 7.4), 3)
 	else:
 		NodeL["right_p"].set_meta("PV", false)
 		if tween:
 			tween.kill()
 		tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 8.46), 1.5)
+		tween.tween_property(NodeL["Zanaves"].get_node("zanaves/karniz2"), "position", Vector3(4.36, 3.71, 15.0), 1.5)
 
 func lobby_tree_setup():
 	NodeL["lobby_tree"].columns = 3
@@ -365,7 +465,7 @@ func lobby_tree_setup():
 	pass_dialog.title = "Вход в лобби"
 	pass_dialog.add_child(pass_edit)
 	pass_dialog.confirmed.connect(func():
-		_join_lobby(pass_edit.text)
+		join_lobby(pass_edit.text)
 		pass_edit.text = ""
 		)
 	add_child(pass_dialog)
@@ -373,12 +473,8 @@ func lobby_tree_setup():
 	error_dialog.title = "Ошибка"
 	add_child(error_dialog)
 
-
 func lobby_list_update(data):
-	lobby_list = data[1]
-	rebuild_lobby_tree()
-
-func rebuild_lobby_tree():
+	var lobby_list = data[1]
 	NodeL["lobby_tree"].clear()
 	var root = NodeL["lobby_tree"].create_item()
 	for l in lobby_list:
@@ -410,33 +506,225 @@ func lobby_select():
 		pass_dialog.popup_centered(Vector2i(300, 100))
 		pass_edit.grab_focus()
 	else:
-		_join_lobby("")
+		join_lobby("")
 
-func _join_lobby(password: String):
+func join_lobby(password: String):
 	send_ms(["lobby_join", lobby_param["port"], password])
+
 
 func lobby_join_error(data):
 	error_dialog.dialog_text = str(data[1])
 	error_dialog.popup_centered()
 
-func request_players_list() -> void:
-	send_ms(["!users_list"])
 
 
-func update_players_list() -> void:
-	var players_tree = NodeL["profile_w"].get_node("Tab/players_list/MarginContainer/Tree")
-	if players_tree == null:
+
+#----------- ЛОББИ ПАРАМЕТРЫ -----------
+@onready var LbNd: Dictionary[String, Node] = {
+	"you_panel" : $UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you,
+	"players_list" : $UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/players/Scroll/Box,
+	"param_w" : $UI_MENU/right/back/lobby_in/Box/right/Box/param_w,
+	"mode_game" : $UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/mode_game/OptionButton,
+	"mode_players" : $UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/mode_players/OptionButton,
+	"map" : $UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/map/OptionButton,
+	"koloda" : $UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/koloda/SpinBox,
+	"bots" : $UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/bots/OptionButton,
+	"start" : $UI_MENU/right/back/lobby_in/Box/right/Box/start_w/START,
+	"out" : $UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/out/lobby_out_b,
+	"you_king" : $"UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/2str/king_select",
+	"you_spawn" : $"UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/2str/spawn_select",
+	}
+
+func Lb_conn():
+	LbNd["start"].pressed.connect(func():
+		LbNd["start"].disabled = true
+		send_gs(["START"])
+		)
+	LbNd["out"].pressed.connect(func(): 
+		R.NET.get_node("net_game").disconnect_game()
+		R.NET.get_node("net_voice").disconnect_voice())
+	LbNd["mode_game"].item_selected.connect(func(index):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_param_update", "mode_game", index]))
+	LbNd["mode_players"].item_selected.connect(func(index):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_param_update", "mode_players", index]))
+	LbNd["map"].item_selected.connect(func(index):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_param_update", "map", index]))
+	LbNd["koloda"].value_changed.connect(func(value):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_param_update", "koloda", value]))
+	LbNd["bots"].item_selected.connect(func(index):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_param_update", "bots", index]))
+	LbNd["you_king"].item_selected.connect(func(index):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_user_setup_update", "ME", "KING", index])
+		)
+	LbNd["you_spawn"].item_selected.connect(func(index):
+		if CLIENT.flag["lobby_update"]:
+			return
+		send_gs(["lobby_user_setup_update", "ME", "SPAWN", index])
+		)
+
+func lobby_in(data):
+	LbNd["you_panel"].get_node("1str/username").text = CLIENT.log_in_data["USERNAME"]
+	var lobby_name = data[2]
+	NodeL["UI"].visible = true
+	for w in NodeL["right_p"].get_node("back").get_children():
+			if w.is_in_group("right_w"):
+				w.visible = false
+	NodeL["lobby_in_w"].visible = true
+	NodeL["lobby_in_b"].visible = true
+	NodeL["lobby_in_b"].button_pressed = true
+
+
+func lobby_out():
+	for w in NodeL["right_p"].get_node("back").get_children():
+			if w.is_in_group("right_w"):
+				w.visible = false
+	NodeL["lobby_in_b"].visible = false
+	NodeL["lobby_in_b"].button_pressed = false
+	for c in LbNd["players_list"].get_children():
+		c.queue_free()
+	if RUN and RUN.has_node("GAME"):
+		RUN.get_node("GAME").queue_free()
+	if NodeL["world"] == null:
+		self.add_child(preload("res://scn/world_lvl/classic/World.tscn").instantiate())
+		await get_tree().process_frame
+		NodeL["world"] = self.get_node("World")
+		NodeL["world"].get_node("environment").phase_set("night")
+		NodeL["world"].rotation_degrees.y = -22
+	you_lobby_leader(["", false])
+	NodeL["menu_cam"].current = true
+
+func in_lobby_update(data):
+	if !CLIENT.flag["in_lobby"]:
 		return
-	players_tree.clear()
-	var root = players_tree.create_item()
-	for u in CLIENT.user:
-		var item = players_tree.create_item(root)
-		item.set_text(0, str(u.USERNAME))
-		item.set_text(1, str(u.SCOPE))
-		item.set_text(2, str(u.PART))
-		item.set_metadata(0, str(u.USERNAME))
-		for c in 3:
-			item.set_text_alignment(c, HORIZONTAL_ALIGNMENT_CENTER)
+	if data.size() < 3:
+		return
+	CLIENT.flag["lobby_update"] = true
+	users = data[1]
+	lobby_param = data[2]
+	for u in users.keys():
+		if users[u]["USERNAME"] == CLIENT.log_in_data["USERNAME"]:
+			LbNd["you_king"].selected = users[u]["KING"]
+			LbNd["you_spawn"].selected = users[u]["SPAWN"]
+			continue
+		for n in LbNd["players_list"].get_children():
+			if n.name == str(u):
+				n.get_node("1str/username").text = str(users[u]["USERNAME"])
+				n.get_node("2str/king_select").selected = users[u]["KING"]
+				n.get_node("2str/spawn_select").selected = users[u]["SPAWN"]
+	
+	LbNd["mode_game"].selected = lobby_param["mode_game"]
+	LbNd["mode_players"].selected = lobby_param["mode_players"]
+	LbNd["map"].selected = lobby_param["map"]
+	LbNd["koloda"].value = lobby_param["koloda"]
+	LbNd["bots"].selected = lobby_param["bots"]
+	set_lobby_param()
+	CLIENT.flag["lobby_update"] = false
+
+func you_lobby_leader(data):
+	if data[1]:
+		CLIENT.flag["lobby_leader"] = true
+		LbNd["mode_game"].disabled = false
+		LbNd["mode_players"].disabled = false
+		LbNd["map"].disabled = false
+		LbNd["koloda"].editable = true
+		LbNd["bots"].disabled = false
+		LbNd["start"].disabled = false
+	else:
+		CLIENT.flag["lobby_leader"] = false
+		LbNd["mode_game"].disabled = true
+		LbNd["mode_players"].disabled = true
+		LbNd["map"].disabled = true
+		LbNd["koloda"].editable = false
+		LbNd["bots"].disabled = true
+		LbNd["start"].disabled = true
+
+func set_lobby_param():
+	match lobby_param["mode_game"]:
+		0 : 
+			LbNd["map"].disabled = true
+			LbNd["koloda"].editable = false
+			LbNd["bots"].disabled = true
+		_ : 
+			if CLIENT.flag["lobby_leader"]:
+				LbNd["map"].disabled = false
+				LbNd["koloda"].editable = true
+				LbNd["bots"].disabled = false
+	
+	match lobby_param["mode_players"]:
+		0 :
+			LbNd["you_king"].disabled = true
+			LbNd["you_spawn"].disabled = true
+			for u in LbNd["players_list"].get_children():
+				u.get_node("2str/king_select").disabled = true
+				u.get_node("2str/spawn_select").disabled = true
+		1 :
+			LbNd["you_king"].disabled = true
+			LbNd["you_spawn"].disabled = true
+			if CLIENT.flag["lobby_leader"]:
+				LbNd["you_king"].disabled = false
+				LbNd["you_spawn"].disabled = false
+				for u in LbNd["players_list"].get_children():
+					u.get_node("2str/king_select").disabled = false
+					u.get_node("2str/spawn_select").disabled = false
+		2 :
+			LbNd["you_king"].disabled = false
+			LbNd["you_spawn"].disabled = false
+			for u in LbNd["players_list"].get_children():
+				u.get_node("2str/king_select").disabled = true
+				u.get_node("2str/spawn_select").disabled = true
+		3 :
+			LbNd["you_king"].disabled = true
+			LbNd["you_spawn"].disabled = false
+			for u in LbNd["players_list"].get_children():
+				u.get_node("2str/king_select").disabled = true
+				u.get_node("2str/spawn_select").disabled = true
+		4 :
+			LbNd["you_king"].disabled = false
+			LbNd["you_spawn"].disabled = true
+			for u in LbNd["players_list"].get_children():
+				u.get_node("2str/king_select").disabled = true
+				u.get_node("2str/spawn_select").disabled = true
+
+func coop_error(data):
+	LbNd["start"].disabled = false
+	NodeL["popup_panel"].get_node("Panel_d2/MarginContainer/VBoxContainer/MarginContainer/popup_Label").text = "Кооп режим не доступен"
+	NodeL["popup_panel"].popup()
+
+func START(data):
+	CLIENT.flag["in_game"] = true
+	zanaves(2)
+	NodeL["UI"].visible = false
+	NodeL["right_p"].visible = false
+	RUN.add_child(preload("res://scn/GAME.tscn").instantiate())
+	await get_tree().process_frame
+	if !RUN.has_node("GAME"):
+		print("Ошибка загрузки мира")
+		return
+	GAME = RUN.get_node("GAME")
+	NodeL["world"].queue_free()
+	match lobby_param["map"]:
+		0 : GAME.add_child(preload("res://scn/world_lvl/classic/World.tscn").instantiate())
+		1 : GAME.add_child(preload("res://scn/world_lvl/duel/World.tscn").instantiate())
+	await get_tree().process_frame
+	GAME.get_node("CAMERA/piv_1/piv_2/Camera3D").curent = true
+	CLIENT.flag["cam_game_block"] = false
+	
+	
+	await get_tree().create_timer(5.0).timeout
+	zanaves(4)
+
 
 
 

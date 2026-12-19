@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cauqgen7b4dva"]
 
 [ext_resource type="Script" uid="uid://co0n1imfifr84" path="res://scr/game/GAME.gd" id="1_76md2"]
-[ext_resource type="PackedScene" uid="uid://cwuvnewnbxqxj" path="res://scn/world_lvl/classic/World.tscn" id="2_a668n"]
 [ext_resource type="PackedScene" uid="uid://cw8rcb1aqna32" path="res://scn/game_scn/CAMERA.tscn" id="3_ejrxx"]
 [ext_resource type="Texture2D" uid="uid://bfrrhfq6e16mm" path="res://image/other/black_fon.png" id="4_57jko"]
 [ext_resource type="Script" uid="uid://dw00ygtqulsu5" path="res://scr/game/ui.gd" id="4_h08ni"]
@@ -20,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dk5m3ty1qutnq" path="res://image/ui/panel-border-004.png" id="16_33noi"]
 [ext_resource type="Texture2D" uid="uid://dnuqh2atk0ey1" path="res://image/actions_ico/arrow3.png" id="16_kekch"]
 [ext_resource type="Texture2D" uid="uid://cfwfnrobqquhn" path="res://image/actions_ico/arrow.png" id="16_l0wig"]
+[ext_resource type="Theme" uid="uid://q2me80ciy8e2" path="res://visual/fonts/vanila_theme.tres" id="17_7y1fk"]
 [ext_resource type="Texture2D" uid="uid://cqq85pfc03tal" path="res://image/actions_ico/accept.png" id="17_kekch"]
 [ext_resource type="Texture2D" uid="uid://bv2ghyr3bo0fe" path="res://image/actions_ico/arrow2.png" id="18_5yj1v"]
 [ext_resource type="Texture2D" uid="uid://bkw32yx860tl0" path="res://image/figures_market/peshk_pole.png" id="18_h08ni"]
@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://3wjvb8gs62ak" path="res://image/actions_ico/priest.png" id="21_5svk2"]
 [ext_resource type="Texture2D" uid="uid://cj0onat61bmml" path="res://image/actions_ico/nuclear1.png" id="22_fusbp"]
 [ext_resource type="Texture2D" uid="uid://bt0hwl4f51cec" path="res://image/actions_ico/nuclear2.png" id="23_j1bxf"]
+[ext_resource type="PackedScene" uid="uid://cbikbph8qcjt4" path="res://scn/game_scn/gex/gex_effect.tscn" id="30_7y1fk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7y1fk"]
 
@@ -47,15 +48,16 @@ texture_margin_bottom = 7.0
 layer = 2
 script = ExtResource("1_76md2")
 
-[node name="World" parent="." unique_id=237964239 instance=ExtResource("2_a668n")]
-
 [node name="CAMERA" parent="." unique_id=1125562472 instance=ExtResource("3_ejrxx")]
 
 [node name="UI_GAME" type="CanvasLayer" parent="." unique_id=2066258817]
 layer = 4
+visible = false
 script = ExtResource("4_h08ni")
 
 [node name="ui_node" type="Control" parent="UI_GAME" unique_id=2063602411]
+light_mask = 2
+visibility_layer = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -83,8 +85,9 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 24.0
+offset_top = -132.0
 offset_right = -24.0
-offset_bottom = 176.0
+offset_bottom = 44.0
 grow_horizontal = 2
 texture = ExtResource("4_57jko")
 expand_mode = 1
@@ -855,29 +858,23 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
-theme_override_constants/outline_size = 12
+theme = ExtResource("17_7y1fk")
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 20
 theme_override_font_sizes/bold_italics_font_size = 20
 theme_override_font_sizes/italics_font_size = 20
 theme_override_font_sizes/mono_font_size = 20
 bbcode_enabled = true
-text = "NTCN
-efsfs
-sefsefdsf
-esfdsf
-efdsef
-dsef
-dsefds
-feswfsdfes
-dfsef
+text = "
 "
 scroll_following = true
 
 [node name="input" type="LineEdit" parent="UI_GAME/ui_node/UP_PANEL/UP_PANEL/ramka/Margin/box/chat/box" unique_id=1467581136]
 layout_mode = 2
 mouse_filter = 1
-theme_override_constants/outline_size = 12
+theme = ExtResource("17_7y1fk")
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 24
 placeholder_text = "Написать в чат"
 emoji_menu_enabled = false
@@ -1175,3 +1172,8 @@ texture = ExtResource("19_4f8xy")
 expand_mode = 1
 stretch_mode = 5
 metadata/_edit_lock_ = true
+
+[node name="dop" type="Node3D" parent="." unique_id=907174788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+
+[node name="gex_effect" parent="dop" unique_id=1345992980 instance=ExtResource("30_7y1fk")]

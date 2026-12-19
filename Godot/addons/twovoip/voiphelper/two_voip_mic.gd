@@ -36,10 +36,7 @@ var frametimesecs = 0.02
 var opussamplerate = 48000
 var opuschannels = 2
 
-# --- буфер компенсации задержки VOX (lead_time) ---
-# Храним последние закодированные, но ещё не отправленные пакеты, пока
-# currentlytalking == false. Как только VOX срабатывает, они "довыгружаются"
-# первыми, чтобы не терять начало фразы.
+
 var _lead_buffer: Array = []
 var _lead_frames_cap: int = 1
 func set_opus_values(p_opussamplerate, p_opusframedurationms, p_channels, p_opusbitrate, p_opuscomplexity, p_opusoptimizeforvoice):
@@ -156,11 +153,6 @@ func processtalkstreamends(talking: bool):
 		var leadframes = lead_time/frametimesecs
 		hangframes = int(hang_time/frametimesecs)
 		prints("leadframes ", leadframes, "hangframes", hangframes)
-
-		# Компенсация задержки VOX: в _lead_buffer уже лежат закодированные
-		# кадры, накопленные ДО того, как громкость превысила порог.
-		# Сдвигаем время начала фразы назад на их количество, чтобы получатель
-		# видел непрерывный поток без разрыва.
 		var lead_count := _lead_buffer.size()
 		talkingtimestart -= lead_count * frametimesecs
 
@@ -181,9 +173,6 @@ func processtalkstreamends(talking: bool):
 		#get_parent().PlayerConnections.peerconnections_possiblymissingaudioheaders.clear()
 		opusframecount = 0
 		currentlytalking = true
-
-		# Довыгружаем накопленный буфер — это и есть "начало фразы",
-		# которое раньше терялось из-за задержки срабатывания VOX.
 		for buffered_packet in _lead_buffer:
 			_stamp_and_emit(buffered_packet)
 		_lead_buffer.clear()
@@ -260,7 +249,7 @@ func processvox(chunkmax, audio_chunk):
 			if audiosampleframematerial:
 				audiosampleframematerial.set_shader_parameter("chunkmaxpersist", chunkmaxpersist)
 		hangframescountup += 1
-
+	
 	if audiosampleframematerial:
 		if pttbutton.button_pressed:
 			audiosampleframematerial.set_shader_parameter("chunktexenabled", true)
@@ -269,10 +258,6 @@ func processvox(chunkmax, audio_chunk):
 		else:
 			audiosampleframematerial.set_shader_parameter("chunktexenabled", false)
 
-## Кодирует текущий обработанный чанк в opus-пакет с пустым (нулевым)
-## префиксом. Правильные номера кадров проставляются позже, в _stamp_and_emit,
-## — так один и тот же код кодирования годится и для "живых" кадров,
-## и для кадров, которые пока лежат в _lead_buffer.
 func _encode_chunk_raw() -> PackedByteArray:
 	if len(chunkprefix) == 2:
 		return opusencoder.encode_chunk(PackedByteArray([0, 0]))
@@ -294,8 +279,7 @@ func processopuschunk():
 	_stamp_and_emit(_encode_chunk_raw())
 
 
-## Пока VOX ещё не сработал (currentlytalking == false), не выбрасываем
-## закодированный чанк, а копим последние lead_time секунд про запас.
+
 func _buffer_lead_chunk() -> void:
 	_lead_buffer.push_back(_encode_chunk_raw())
 	while _lead_buffer.size() > _lead_frames_cap:

@@ -3,7 +3,7 @@ extends Node
 @export var version = ProjectSettings.get_setting("application/config/version", "0.0.1")
 @export var mode := "" #CLIENT, SERVER, SERVER_GAME
 
-var debag_local: bool = false
+var debag_local: bool = true
 var debag_alloff: bool = false
 
 var NET:  Node

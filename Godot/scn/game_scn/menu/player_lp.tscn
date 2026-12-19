@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://tm28kq48jgxq"]
+
+[ext_resource type="Script" uid="uid://bhkshs775lv48" path="res://scn/voip/player_row.gd" id="1_xp36t"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_au3wr"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+color = Color(1, 1, 1, 1)
+thickness = 3
+
+[node name="player_lp" type="VBoxContainer" unique_id=1214285392]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xp36t")
+
+[node name="1str" type="HBoxContainer" parent="." unique_id=1146450853]
+layout_mode = 2
+
+[node name="username" type="Label" parent="1str" unique_id=895759667]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.35
+text = "USERNAME"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VOIP_volume" type="HSlider" parent="1str" unique_id=126879632]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -10.0
+max_value = 35.0
+value = 15.0
+rounded = true
+
+[node name="2str" type="HBoxContainer" parent="." unique_id=1295118952]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="2str" unique_id=372849376]
+layout_mode = 2
+text = "K:"
+horizontal_alignment = 2
+
+[node name="king_select" type="OptionButton" parent="2str" unique_id=477880594]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text_overrun_behavior = 5
+fit_to_longest_item = false
+allow_reselect = true
+item_count = 9
+popup/item_0/text = "Наблюдатель"
+popup/item_0/id = 0
+popup/item_1/text = "Медведь"
+popup/item_1/id = 1
+popup/item_2/text = "Бык"
+popup/item_2/id = 2
+popup/item_3/text = "Дракон"
+popup/item_3/id = 3
+popup/item_4/text = "Орёл"
+popup/item_4/id = 4
+popup/item_5/text = "Слон"
+popup/item_5/id = 5
+popup/item_6/text = "Лев"
+popup/item_6/id = 6
+popup/item_7/text = "Рандом"
+popup/item_7/id = 7
+popup/item_8/text = "Свой"
+popup/item_8/id = 8
+popup/item_8/disabled = true
+
+[node name="Label2" type="Label" parent="2str" unique_id=1454928642]
+layout_mode = 2
+text = "S:"
+horizontal_alignment = 2
+
+[node name="spawn_select" type="OptionButton" parent="2str" unique_id=806433913]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text_overrun_behavior = 5
+fit_to_longest_item = false
+allow_reselect = true
+item_count = 8
+popup/item_0/text = "Наблюдатель"
+popup/item_0/id = 0
+popup/item_1/text = "I"
+popup/item_1/id = 1
+popup/item_2/text = "II"
+popup/item_2/id = 2
+popup/item_3/text = "III"
+popup/item_3/id = 3
+popup/item_4/text = "IV"
+popup/item_4/id = 4
+popup/item_5/text = "V"
+popup/item_5/id = 5
+popup/item_6/text = "VI"
+popup/item_6/id = 6
+popup/item_7/text = "Рандом"
+popup/item_7/id = 7
+
+[node name="sep" type="HSeparator" parent="." unique_id=1471878217]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_au3wr")

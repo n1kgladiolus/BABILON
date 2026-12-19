@@ -74,14 +74,13 @@ func _process(delta: float) -> void:
 	pass
 "
 
-[node name="Audio" type="Node" unique_id=1254639416]
+[node name="AUDIO" type="Node" unique_id=1254639416]
 
 [node name="embient" type="AudioStreamPlayer" parent="." unique_id=673071472]
 bus = &"music"
 script = SubResource("GDScript_x6e3h")
 
 [node name="click" type="AudioStreamPlayer" parent="." unique_id=1873873750]
-bus = &"Action"
 
 [node name="wind" type="AudioStreamPlayer" parent="." unique_id=1864375874]
 stream = ExtResource("1_vtoso")
@@ -91,7 +90,5 @@ bus = &"wind"
 script = SubResource("GDScript_8fs7u")
 
 [node name="effect_1" type="AudioStreamPlayer" parent="." unique_id=14497306]
-bus = &"Action"
 
 [node name="effect_2" type="AudioStreamPlayer" parent="." unique_id=413295271]
-bus = &"Action"

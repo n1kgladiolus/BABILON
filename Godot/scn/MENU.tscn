@@ -5,14 +5,23 @@
 [ext_resource type="PackedScene" uid="uid://cygnj0ffdmfu6" path="res://scn/game_scn/world_dop.tscn" id="2_ixw27"]
 [ext_resource type="Environment" uid="uid://dcrmdj4rwnhww" path="res://scn/game_scn/main_environment.tres" id="3_agkir"]
 [ext_resource type="Texture2D" uid="uid://dg6u1diutptuo" path="res://image/other/Icon.png" id="3_qvunp"]
+[ext_resource type="Theme" uid="uid://q2me80ciy8e2" path="res://visual/fonts/vanila_theme.tres" id="4_7j4x5"]
 [ext_resource type="PackedScene" uid="uid://v8madi0lglsr" path="res://scn/game_scn/menu/ded_scene.tscn" id="4_ningm"]
 [ext_resource type="Shader" uid="uid://bq3uv3u8jhu77" path="res://addons/twovoip/voiphelper/voxshader.gdshader" id="4_qvunp"]
-[ext_resource type="PackedScene" uid="uid://7531u84spw03" path="res://scn/menu_mem/mem_1.tscn" id="8_hbo30"]
+[ext_resource type="PackedScene" uid="uid://7531u84spw03" path="res://scn/game_scn/menu/menu_mem/mem_1.tscn" id="8_hbo30"]
 [ext_resource type="PackedScene" uid="uid://dviixfe2xug4k" path="res://scn/game_scn/menu/Panel_d2.tscn" id="8_t5n8i"]
-[ext_resource type="PackedScene" uid="uid://dxegw8sqew1dg" path="res://scn/menu_mem/mem_2.tscn" id="9_d16qe"]
+[ext_resource type="PackedScene" uid="uid://dxegw8sqew1dg" path="res://scn/game_scn/menu/menu_mem/mem_2.tscn" id="9_d16qe"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_bv0ed"]
 allow_unpress = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_au3wr"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+color = Color(1, 1, 1, 1)
+thickness = 3
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u676u"]
 
@@ -59,12 +68,13 @@ size_flags_vertical = 3
 mouse_filter = 2
 mouse_behavior_recursive = 2
 stretch = true
+stretch_shrink = 2
 metadata/_edit_lock_ = true
 
 [node name="SubViewport" type="SubViewport" parent="Zanaves" unique_id=1474085589]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1920, 1080)
+size = Vector2i(960, 540)
 render_target_update_mode = 4
 
 [node name="World_dop" parent="Zanaves/SubViewport" unique_id=470698122 instance=ExtResource("2_ixw27")]
@@ -80,7 +90,7 @@ grow_vertical = 2
 [node name="left" type="MarginContainer" parent="UI_MENU" unique_id=161963115]
 layout_mode = 2
 theme_override_constants/margin_left = 128
-theme_override_constants/margin_top = 64
+theme_override_constants/margin_top = 256
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 64
 
@@ -92,7 +102,6 @@ alignment = 1
 
 [node name="LOGO" type="Label" parent="UI_MENU/left/cnt" unique_id=1874694124]
 layout_mode = 2
-size_flags_vertical = 0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.42800003)
 theme_override_constants/shadow_offset_x = 8
 theme_override_constants/shadow_offset_y = 8
@@ -106,6 +115,7 @@ uppercase = true
 
 [node name="lg_username" type="LineEdit" parent="UI_MENU/left/cnt" unique_id=1087349391]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Ваш никнейм"
@@ -113,6 +123,7 @@ alignment = 1
 
 [node name="lg_pass" type="LineEdit" parent="UI_MENU/left/cnt" unique_id=1164476010]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 placeholder_text = "Ваш пароль"
@@ -120,6 +131,7 @@ alignment = 1
 
 [node name="lg_button" type="Button" parent="UI_MENU/left/cnt" unique_id=2050491324]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 text = "Вход"
@@ -133,6 +145,7 @@ clip_text = true
 [node name="lobby_in" type="Button" parent="UI_MENU/left/cnt" unique_id=2139411025 groups=["left_b"]]
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 toggle_mode = true
@@ -142,6 +155,7 @@ text = "Лобби"
 [node name="lobby_list" type="Button" parent="UI_MENU/left/cnt" unique_id=512625536 groups=["left_b"]]
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 toggle_mode = true
@@ -151,6 +165,7 @@ text = "СПИСОК ЛОББИ"
 [node name="profile" type="Button" parent="UI_MENU/left/cnt" unique_id=2076023545 groups=["left_b"]]
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 toggle_mode = true
@@ -160,6 +175,7 @@ text = "ПРОФИЛЬ"
 [node name="settings" type="Button" parent="UI_MENU/left/cnt" unique_id=1253811737 groups=["left_b"]]
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 toggle_mode = true
@@ -169,6 +185,7 @@ text = "НАСТРОЙКИ"
 [node name="autors" type="Button" parent="UI_MENU/left/cnt" unique_id=152297570 groups=["left_b"]]
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 toggle_mode = true
@@ -178,6 +195,7 @@ text = "ЗАЛ СЛАВЫ"
 [node name="rules" type="Button" parent="UI_MENU/left/cnt" unique_id=150800294 groups=["left_b"]]
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 toggle_mode = true
@@ -186,6 +204,7 @@ text = "ПРАВИЛА"
 
 [node name="exit" type="Button" parent="UI_MENU/left/cnt" unique_id=36779249]
 layout_mode = 2
+size_flags_vertical = 10
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 text = "ВЫХОД"
@@ -214,6 +233,365 @@ theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
+
+[node name="Box" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in" unique_id=2142970883]
+layout_mode = 2
+
+[node name="left" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box" unique_id=40122551]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/left" unique_id=1231977859]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer" unique_id=1508973391]
+layout_mode = 2
+text = "Игроки"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer" unique_id=1101115684]
+layout_mode = 2
+
+[node name="you_panel" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer" unique_id=520966659]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="you" type="VBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel" unique_id=1214285392]
+layout_mode = 2
+
+[node name="1str" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you" unique_id=1146450853]
+layout_mode = 2
+
+[node name="username" type="Label" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/1str" unique_id=895759667]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.35
+text = "USERNAME"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="2str" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you" unique_id=1295118952]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/2str" unique_id=372849376]
+layout_mode = 2
+text = "K:"
+horizontal_alignment = 2
+
+[node name="king_select" type="OptionButton" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/2str" unique_id=477880594]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text_overrun_behavior = 5
+fit_to_longest_item = false
+allow_reselect = true
+item_count = 9
+popup/item_0/text = "Наблюдатель"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "Медведь"
+popup/item_1/id = 1
+popup/item_2/text = "Бык"
+popup/item_2/id = 2
+popup/item_3/text = "Дракон"
+popup/item_3/id = 3
+popup/item_4/text = "Орёл"
+popup/item_4/id = 4
+popup/item_5/text = "Слон"
+popup/item_5/id = 5
+popup/item_6/text = "Лев"
+popup/item_6/id = 6
+popup/item_7/text = "Рандом"
+popup/item_7/id = 7
+popup/item_8/text = "Свой"
+popup/item_8/id = 8
+popup/item_8/disabled = true
+
+[node name="Label2" type="Label" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/2str" unique_id=1454928642]
+layout_mode = 2
+text = "S:"
+horizontal_alignment = 2
+
+[node name="spawn_select" type="OptionButton" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you/2str" unique_id=806433913]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text_overrun_behavior = 5
+fit_to_longest_item = false
+allow_reselect = true
+item_count = 8
+popup/item_0/text = "Наблюдатель"
+popup/item_0/id = 0
+popup/item_1/text = "I"
+popup/item_1/id = 1
+popup/item_2/text = "II"
+popup/item_2/id = 2
+popup/item_3/text = "III"
+popup/item_3/id = 3
+popup/item_4/text = "IV"
+popup/item_4/id = 4
+popup/item_5/text = "V"
+popup/item_5/id = 5
+popup/item_6/text = "VI"
+popup/item_6/id = 6
+popup/item_7/text = "Рандом"
+popup/item_7/id = 7
+
+[node name="sep" type="HSeparator" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/you_panel/you" unique_id=1471878217]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_au3wr")
+
+[node name="players" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer" unique_id=1449387964]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="Scroll" type="ScrollContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/players" unique_id=1993683607]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Box" type="VBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/players/Scroll" unique_id=1811566483]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HSeparator2" type="HSeparator" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer" unique_id=1334171677]
+layout_mode = 2
+
+[node name="out" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer" unique_id=422656356]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="lobby_out_b" type="Button" parent="UI_MENU/right/back/lobby_in/Box/left/VBoxContainer/out" unique_id=230583800]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Покинуть"
+
+[node name="VSeparator" type="VSeparator" parent="UI_MENU/right/back/lobby_in/Box" unique_id=1049090275]
+layout_mode = 2
+
+[node name="right" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box" unique_id=1390760861]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Box" type="VBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right" unique_id=417156071]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=706030181]
+layout_mode = 2
+text = "Параметры"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=708495492]
+layout_mode = 2
+
+[node name="param_w" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=2017481727]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Box" type="VBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w" unique_id=1534372982]
+layout_mode = 2
+
+[node name="mode_game" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box" unique_id=488974594]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/mode_game" unique_id=189455401]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Режим : "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/mode_game" unique_id=804862358]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+selected = 0
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "Классика"
+popup/item_0/id = 0
+popup/item_1/text = "Классика своя"
+popup/item_1/id = 1
+popup/item_2/text = "Ультранасилие"
+popup/item_2/id = 2
+popup/item_3/text = "Ядерный старт"
+popup/item_3/id = 3
+
+[node name="mode_players" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box" unique_id=1486956360]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/mode_players" unique_id=1646373438]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Игроки : "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/mode_players" unique_id=2035848217]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+selected = 0
+allow_reselect = true
+item_count = 5
+popup/item_0/text = "Полный рандом"
+popup/item_0/id = 0
+popup/item_1/text = "Выбирает лидер"
+popup/item_1/id = 1
+popup/item_2/text = "Выбирают игроки"
+popup/item_2/id = 2
+popup/item_3/text = "Короли рандом"
+popup/item_3/id = 3
+popup/item_4/text = "Спавн рандом"
+popup/item_4/id = 4
+
+[node name="map" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box" unique_id=122009076]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/map" unique_id=2015807483]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Карта : "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/map" unique_id=2030628604]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "Классика"
+popup/item_0/id = 0
+popup/item_1/text = "1vs1"
+popup/item_1/id = 1
+popup/item_1/disabled = true
+
+[node name="koloda" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box" unique_id=2105145703]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/koloda" unique_id=960296487]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Колода : "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/koloda" unique_id=1203464051]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 40.0
+value = 6.0
+rounded = true
+alignment = 1
+editable = false
+prefix = "выкинуть:"
+
+[node name="bots" type="HBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box" unique_id=88829195]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/bots" unique_id=1694296746]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Боты : "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="UI_MENU/right/back/lobby_in/Box/right/Box/param_w/Box/bots" unique_id=1438178085]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "Выключены"
+popup/item_0/id = 0
+popup/item_1/text = "Включены"
+popup/item_1/id = 1
+popup/item_1/disabled = true
+
+[node name="HSeparator2" type="HSeparator" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=167019903]
+layout_mode = 2
+
+[node name="chat_w" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=1851630066]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="box" type="VBoxContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box/chat_w" unique_id=336826208]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="output" type="RichTextLabel" parent="UI_MENU/right/back/lobby_in/Box/right/Box/chat_w/box" unique_id=750563186]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+theme = ExtResource("4_7j4x5")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+scroll_following = true
+
+[node name="input" type="LineEdit" parent="UI_MENU/right/back/lobby_in/Box/right/Box/chat_w/box" unique_id=2022008203]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("4_7j4x5")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Написать в чат"
+emoji_menu_enabled = false
+caret_blink = true
+
+[node name="HSeparator3" type="HSeparator" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=943800260]
+layout_mode = 2
+
+[node name="start_w" type="MarginContainer" parent="UI_MENU/right/back/lobby_in/Box/right/Box" unique_id=917790887]
+layout_mode = 2
+size_flags_stretch_ratio = 0.8
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="START" type="Button" parent="UI_MENU/right/back/lobby_in/Box/right/Box/start_w" unique_id=6603824]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+disabled = true
+text = "START"
 
 [node name="lobby_list" type="MarginContainer" parent="UI_MENU/right/back" unique_id=303706010 groups=["right_w"]]
 visible = false
@@ -297,7 +675,8 @@ layout_mode = 2
 current_tab = 0
 tab_0/title = "Профиль"
 tab_1/title = "Рейтинг"
-tab_2/title = "Награды"
+tab_2/title = "История"
+tab_3/title = "Награды"
 
 [node name="profile" type="HBoxContainer" parent="UI_MENU/right/back/profile/Tab" unique_id=1295671620]
 layout_mode = 2
@@ -312,7 +691,6 @@ size_flags_horizontal = 3
 layout_mode = 2
 text = "Статистика"
 horizontal_alignment = 1
-autowrap_mode = 2
 
 [node name="stats" type="VBoxContainer" parent="UI_MENU/right/back/profile/Tab/profile/dop" unique_id=97376210]
 layout_mode = 2
@@ -326,14 +704,14 @@ layout_mode = 2
 [node name="Label" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer" unique_id=1073548856]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Побед"
+text = "Рейтинг"
 horizontal_alignment = 2
 
 [node name="Label3" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer" unique_id=1149489626]
 layout_mode = 2
 text = " : "
 
-[node name="Label2" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer" unique_id=1976995018]
+[node name="scope" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer" unique_id=1976995018]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -346,14 +724,14 @@ layout_mode = 2
 [node name="Label" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer2" unique_id=1667702297]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "\"Любимый дом\""
+text = "Партий"
 horizontal_alignment = 2
 
 [node name="Label4" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer2" unique_id=1363128466]
 layout_mode = 2
 text = " : "
 
-[node name="Label2" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer2" unique_id=689236396]
+[node name="part_play" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer2" unique_id=689236396]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -366,13 +744,14 @@ layout_mode = 2
 [node name="Label" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer3" unique_id=1567162609]
 layout_mode = 2
 size_flags_horizontal = 3
+text = "Побед"
 horizontal_alignment = 2
 
 [node name="Label5" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer3" unique_id=940247159]
 layout_mode = 2
 text = " : "
 
-[node name="Label2" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer3" unique_id=283476885]
+[node name="wins" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/dop/stats/HBoxContainer3" unique_id=283476885]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -390,7 +769,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 8
 text = "Достижения"
 horizontal_alignment = 1
-autowrap_mode = 2
 
 [node name="HSeparator5" type="HSeparator" parent="UI_MENU/right/back/profile/Tab/profile/dop" unique_id=2113106186]
 layout_mode = 2
@@ -426,6 +804,7 @@ custom_minimum_size = Vector2(250, 250)
 custom_maximum_size = Vector2(250, 250)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 texture = ExtResource("3_qvunp")
 expand_mode = 1
 
@@ -436,6 +815,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ava_edit" type="Button" parent="UI_MENU/right/back/profile/Tab/profile/main/avatar" unique_id=1024564812]
 layout_mode = 1
@@ -449,7 +829,6 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_lyl0i")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_j31th")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_lul1n")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_lv0yt")
-disabled = true
 
 [node name="HSeparator" type="HSeparator" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=514273068]
 layout_mode = 2
@@ -466,28 +845,6 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="HSeparator2" type="HSeparator" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=2136709378]
-layout_mode = 2
-
-[node name="rang" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=1668640059]
-custom_minimum_size = Vector2(250, 0)
-custom_maximum_size = Vector2(250, 200)
-layout_mode = 2
-text = "Рейтинг:"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="HSeparator5" type="HSeparator" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=558616446]
-layout_mode = 2
-
-[node name="part_play" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=437717340]
-custom_minimum_size = Vector2(250, 0)
-custom_maximum_size = Vector2(250, 200)
-layout_mode = 2
-text = "Сыграно:"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="HSeparator6" type="HSeparator" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=1732708465]
 layout_mode = 2
 
 [node name="clan" type="Label" parent="UI_MENU/right/back/profile/Tab/profile/main" unique_id=1247970476]
@@ -574,7 +931,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(250, 0)
 custom_maximum_size = Vector2(250, 200)
 layout_mode = 2
-text = "Сыграно:"
+text = "Партий:"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -591,10 +948,16 @@ autowrap_mode = 3
 [node name="HSeparator4" type="HSeparator" parent="UI_MENU/right/back/profile/Tab/players_list/MarginContainer2/main" unique_id=2138447972]
 layout_mode = 2
 
-[node name="market" type="HBoxContainer" parent="UI_MENU/right/back/profile/Tab" unique_id=179484072]
+[node name="history" type="HBoxContainer" parent="UI_MENU/right/back/profile/Tab" unique_id=1021544770]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+metadata/_tab_name = "История"
+
+[node name="market" type="HBoxContainer" parent="UI_MENU/right/back/profile/Tab" unique_id=179484072]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
 metadata/_tab_name = "Награды"
 
 [node name="MarginContainer" type="MarginContainer" parent="UI_MENU/right/back/profile/Tab/market" unique_id=868060693]
@@ -696,6 +1059,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 24
+toggle_mode = true
 text = "выключен"
 
 [node name="HSeparator" type="HSeparator" parent="UI_MENU/right/back/settings/HBoxContainer/VBoxContainer" unique_id=1112383609]
@@ -744,6 +1108,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 24
+toggle_mode = true
 text = "выключена"
 
 [node name="HSeparator5" type="HSeparator" parent="UI_MENU/right/back/settings/HBoxContainer/VBoxContainer" unique_id=750196559]
@@ -1150,16 +1515,18 @@ text = "test zan"
 layout_mode = 2
 text = "delete_world"
 
-[node name="World" parent="." unique_id=237964239 instance=ExtResource("2_efg6b")]
+[node name="World" parent="." unique_id=1734344822 instance=ExtResource("2_efg6b")]
 transform = Transform3D(0.9271838, 0, -0.37460655, 0, 1, 0, 0.37460655, 0, 0.9271838, 0, 0, 0)
 
 [node name="Mem1" parent="World" unique_id=1160445731 instance=ExtResource("8_hbo30")]
 visible = false
 
 [node name="Mem2" parent="World" unique_id=1899862398 instance=ExtResource("9_d16qe")]
+visible = false
 
 [node name="Menu_cam" type="Camera3D" parent="." unique_id=65621238]
 transform = Transform3D(-0.17298743, -0.41505104, 0.893201, 0.015134438, 0.9056457, 0.42376497, -0.9848078, 0.086824104, -0.15038376, 4.4000006, 2.8500001, 1.5999999)
+cull_mask = 1048063
 environment = ExtResource("3_agkir")
 current = true
 fov = 80.0
@@ -1173,8 +1540,8 @@ size = Vector2i(512, 256)
 [node name="Panel_d2" parent="PopupPanel" unique_id=244111077 instance=ExtResource("8_t5n8i")]
 offset_left = 4.0
 offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
+offset_right = 508.0
+offset_bottom = 252.0
 
 [node name="MarginContainer" type="MarginContainer" parent="PopupPanel/Panel_d2" unique_id=321429758]
 layout_mode = 1
@@ -1191,9 +1558,23 @@ theme_override_constants/margin_bottom = 10
 [node name="VBoxContainer" type="VBoxContainer" parent="PopupPanel/Panel_d2/MarginContainer" unique_id=698772490]
 layout_mode = 2
 
+[node name="MarginContainer" type="MarginContainer" parent="PopupPanel/Panel_d2/MarginContainer/VBoxContainer" unique_id=819077113]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="popup_Label" type="Label" parent="PopupPanel/Panel_d2/MarginContainer/VBoxContainer/MarginContainer" unique_id=1680927061]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="HSeparator" type="HSeparator" parent="PopupPanel/Panel_d2/MarginContainer/VBoxContainer" unique_id=1528021841]
 layout_mode = 2
-size_flags_vertical = 10
+size_flags_vertical = 8
 
 [node name="Button" type="Button" parent="PopupPanel/Panel_d2/MarginContainer/VBoxContainer" unique_id=30539988]
 custom_minimum_size = Vector2(256, 0)
@@ -1201,3 +1582,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 text = "ok"
+
+[node name="AvaDialog" type="FileDialog" parent="." unique_id=130309866]
+title = "Open a File"
+initial_position = 1
+size = Vector2i(800, 600)
+theme = ExtResource("4_7j4x5")
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png,*.jpg,*.jpeg;Images")

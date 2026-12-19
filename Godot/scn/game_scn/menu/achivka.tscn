@@ -36,7 +36,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_bv0ed")
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=875704424]
 layout_mode = 2
 theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=130954690]
 layout_mode = 2
@@ -53,9 +55,26 @@ texture = ExtResource("2_typls")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="info" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=175236623]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1217963913]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 3
+
+[node name="info" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=175236623]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 1
-text = "Описание"
+theme_override_font_sizes/font_size = 26
+text = "Название"
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="info2" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=230667471]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 21
+text = "Описание"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

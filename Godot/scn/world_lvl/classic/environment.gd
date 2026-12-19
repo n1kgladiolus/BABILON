@@ -70,10 +70,6 @@ func _ready() -> void:
 		_sky_material = sky_mesh.mesh.surface_get_material(0)
 	await get_tree().create_timer(1).timeout
 	#buttons_con()
-	
-	LimboConsole.register_command(phase_set, "phase_set", "Меняет время суток: day, evening, night, morning")
-	LimboConsole.add_argument_autocomplete_source("phase_set", 0, func()->Array:
-		return ["day", "evening", "night", "morning"])
 
 func transition_to(target: Dictionary, duration: float = -1.0) -> void:
 	if duration < 0:
