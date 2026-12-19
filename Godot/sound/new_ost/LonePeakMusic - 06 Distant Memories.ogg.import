@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0blf7t3p83ej"
+path="res://.godot/imported/LonePeakMusic - 06 Distant Memories.ogg-19e9e0ed835dd296316e04b900ecbd4a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/LonePeakMusic - 06 Distant Memories.ogg"
+dest_files=["res://.godot/imported/LonePeakMusic - 06 Distant Memories.ogg-19e9e0ed835dd296316e04b900ecbd4a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://t71c6lq8h10h"]
+
+[ext_resource type="Texture2D" uid="uid://daan0g321hwo3" path="res://image/ui/panel-border-028.png" id="1_vle0u"]
+
+[resource]
+texture = ExtResource("1_vle0u")
+texture_margin_left = 21.0
+texture_margin_top = 21.0
+texture_margin_right = 21.0
+texture_margin_bottom = 21.0

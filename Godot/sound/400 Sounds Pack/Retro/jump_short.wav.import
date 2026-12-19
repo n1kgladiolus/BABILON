@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://djlf614xitt87"
+path="res://.godot/imported/jump_short.wav-24815d1a214f72ee9f0cd5dd328af50b.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Retro/jump_short.wav"
+dest_files=["res://.godot/imported/jump_short.wav-24815d1a214f72ee9f0cd5dd328af50b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

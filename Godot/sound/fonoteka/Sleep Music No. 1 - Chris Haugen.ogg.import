@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dnuflxg34yfos"
+path="res://.godot/imported/Sleep Music No. 1 - Chris Haugen.ogg-50abd92ab34ff571fc294920b22a2443.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Sleep Music No. 1 - Chris Haugen.ogg"
+dest_files=["res://.godot/imported/Sleep Music No. 1 - Chris Haugen.ogg-50abd92ab34ff571fc294920b22a2443.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

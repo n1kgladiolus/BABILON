@@ -69,6 +69,9 @@ func _on_server_disconnected() -> void:
 	print("[MAIN] Server disconnected")
 	main_disconnected.emit()
 
+func is_connected_to_main() -> bool:
+	return _api != null and _api.multiplayer_peer != null \
+		and _api.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
 
 func get_client_ids() -> Array:
 	var out: Array = []
@@ -93,7 +96,7 @@ func to_server(data: Array) -> void:
 	if not multiplayer.is_server():
 		return
 	var sender_id := multiplayer.get_remote_sender_id()
-	print(sender_id, " ", data)
+	#print(sender_id, " ", data)
 	if get_tree().root.has_node("SERVER"):
 		get_tree().root.get_node("SERVER").command(sender_id, data)
 
@@ -101,7 +104,7 @@ func to_server(data: Array) -> void:
 func from_server(data: Array) -> void:
 	if multiplayer.is_server():
 		return
-	print(data)
+	#print(data)
 	if get_tree().root.has_node("CLIENT"):
 		get_tree().root.get_node("CLIENT").command(data)
 

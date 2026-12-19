@@ -3,6 +3,7 @@
 [node name="RUN" type="Node" unique_id=531608110]
 
 [node name="full_black" type="ColorRect" parent="." unique_id=1027180729]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

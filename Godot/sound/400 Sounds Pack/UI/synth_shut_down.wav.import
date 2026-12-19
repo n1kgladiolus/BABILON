@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://djvs40iwsdh6o"
+path="res://.godot/imported/synth_shut_down.wav-eef3ca08e3e755caebb1a9f45874319c.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/UI/synth_shut_down.wav"
+dest_files=["res://.godot/imported/synth_shut_down.wav-eef3ca08e3e755caebb1a9f45874319c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

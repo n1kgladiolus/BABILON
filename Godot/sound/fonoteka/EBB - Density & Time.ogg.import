@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cq8cxvww1tqgm"
+path="res://.godot/imported/EBB - Density & Time.ogg-9877b5ab14d2d19425c6198b124d377a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/EBB - Density & Time.ogg"
+dest_files=["res://.godot/imported/EBB - Density & Time.ogg-9877b5ab14d2d19425c6198b124d377a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

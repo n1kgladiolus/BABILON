@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cyfdmnv4jofld"
+path="res://.godot/imported/01 The Space Between Thoughts.ogg-e47965b8b23ce2cc35793ea4465e17db.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/01 The Space Between Thoughts.ogg"
+dest_files=["res://.godot/imported/01 The Space Between Thoughts.ogg-e47965b8b23ce2cc35793ea4465e17db.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

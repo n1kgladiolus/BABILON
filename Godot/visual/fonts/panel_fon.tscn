@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bymhwltt718be"]
+
+[ext_resource type="Texture2D" uid="uid://bfrrhfq6e16mm" path="res://image/other/black_fon.png" id="1_t1nj1"]
+
+[node name="Panel_fon" type="TextureRect" unique_id=1413436966]
+modulate = Color(1, 1, 1, 0.85)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_t1nj1")
+expand_mode = 1
+stretch_mode = 1

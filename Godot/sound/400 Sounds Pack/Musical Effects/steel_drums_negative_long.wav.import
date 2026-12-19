@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ci714q2mxplwq"
+path="res://.godot/imported/steel_drums_negative_long.wav-4eec48b1e090a020366a18de099405d0.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Musical Effects/steel_drums_negative_long.wav"
+dest_files=["res://.godot/imported/steel_drums_negative_long.wav-4eec48b1e090a020366a18de099405d0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

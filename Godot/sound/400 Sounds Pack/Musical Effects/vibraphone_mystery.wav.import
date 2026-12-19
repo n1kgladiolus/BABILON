@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://jiffoleyld71"
+path="res://.godot/imported/vibraphone_mystery.wav-ad2171293134a78554a534fce2ed4e5b.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Musical Effects/vibraphone_mystery.wav"
+dest_files=["res://.godot/imported/vibraphone_mystery.wav-ad2171293134a78554a534fce2ed4e5b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bocl75aw8pj3q"
+path="res://.godot/imported/Long Goodbyes to Longer Friends - Schwartzy.ogg-7edfc19ffe3ce81d8f3209996bab331f.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Long Goodbyes to Longer Friends - Schwartzy.ogg"
+dest_files=["res://.godot/imported/Long Goodbyes to Longer Friends - Schwartzy.ogg-7edfc19ffe3ce81d8f3209996bab331f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

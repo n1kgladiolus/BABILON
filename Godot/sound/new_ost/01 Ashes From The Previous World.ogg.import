@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dngoe5jac0mq8"
+path="res://.godot/imported/01 Ashes From The Previous World.ogg-c726fa8d3b767c0a5e9d2a5edb3872c1.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/01 Ashes From The Previous World.ogg"
+dest_files=["res://.godot/imported/01 Ashes From The Previous World.ogg-c726fa8d3b767c0a5e9d2a5edb3872c1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

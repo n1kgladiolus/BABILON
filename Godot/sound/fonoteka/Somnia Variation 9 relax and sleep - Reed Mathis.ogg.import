@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c5fkdecyd5btq"
+path="res://.godot/imported/Somnia Variation 9 relax and sleep - Reed Mathis.ogg-b7b0211f8e7397800d4a2ac80f027511.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Somnia Variation 9 relax and sleep - Reed Mathis.ogg"
+dest_files=["res://.godot/imported/Somnia Variation 9 relax and sleep - Reed Mathis.ogg-b7b0211f8e7397800d4a2ac80f027511.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

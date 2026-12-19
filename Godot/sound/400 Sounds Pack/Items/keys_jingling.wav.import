@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://by7u5h55vovyj"
+path="res://.godot/imported/keys_jingling.wav-5229bb8423f356f3bec282c7f5559d96.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Items/keys_jingling.wav"
+dest_files=["res://.godot/imported/keys_jingling.wav-5229bb8423f356f3bec282c7f5559d96.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

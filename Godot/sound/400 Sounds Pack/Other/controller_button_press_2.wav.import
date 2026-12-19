@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c01l67huvk5b4"
+path="res://.godot/imported/controller_button_press_2.wav-b4ad2eee3c387aacf2002c8e3f3fc25d.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Other/controller_button_press_2.wav"
+dest_files=["res://.godot/imported/controller_button_press_2.wav-b4ad2eee3c387aacf2002c8e3f3fc25d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

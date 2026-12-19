@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c43aqw2gxvyi6"
+path="res://.godot/imported/Exploring The Crystal Caves - Asher Fulero.ogg-ae9d288a107729be4bad37cb09b37eda.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Exploring The Crystal Caves - Asher Fulero.ogg"
+dest_files=["res://.godot/imported/Exploring The Crystal Caves - Asher Fulero.ogg-ae9d288a107729be4bad37cb09b37eda.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

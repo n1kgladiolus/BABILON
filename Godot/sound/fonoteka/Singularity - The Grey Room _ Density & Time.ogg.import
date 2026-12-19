@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b06ma0tvm08ht"
+path="res://.godot/imported/Singularity - The Grey Room _ Density & Time.ogg-7cdadccfe92381e05ff882a216670e23.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Singularity - The Grey Room _ Density & Time.ogg"
+dest_files=["res://.godot/imported/Singularity - The Grey Room _ Density & Time.ogg-7cdadccfe92381e05ff882a216670e23.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -8,7 +8,7 @@ signal voice_packet_received(sender_id: int, data: PackedByteArray)
 
 const HEADER_SIZE        := 4
 const MAGIC_HANDSHAKE    := "VOICE1"
-const HANDSHAKE_TIMEOUT  := 10.0
+const HANDSHAKE_TIMEOUT  := 20.0
 const MAX_PEER_ID        := 0x7FFFFFFF
 
 var _mode: String = ""

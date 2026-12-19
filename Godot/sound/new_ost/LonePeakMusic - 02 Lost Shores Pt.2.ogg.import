@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b0etc4yyhg011"
+path="res://.godot/imported/LonePeakMusic - 02 Lost Shores Pt.2.ogg-653eee89d9ac4943e02f070511a95083.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/LonePeakMusic - 02 Lost Shores Pt.2.ogg"
+dest_files=["res://.godot/imported/LonePeakMusic - 02 Lost Shores Pt.2.ogg-653eee89d9ac4943e02f070511a95083.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckft8hspm8ygh"
+path="res://.godot/imported/Phantom - Density & Time.ogg-d2a9352e522355670d050dc823b7539c.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/fonoteka/Phantom - Density & Time.ogg"
+dest_files=["res://.godot/imported/Phantom - Density & Time.ogg-d2a9352e522355670d050dc823b7539c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

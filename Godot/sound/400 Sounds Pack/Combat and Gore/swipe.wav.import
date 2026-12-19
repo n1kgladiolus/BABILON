@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cgimbq026kx2s"
+path="res://.godot/imported/swipe.wav-9f5f745d47d7e8e31a397445431d9183.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Combat and Gore/swipe.wav"
+dest_files=["res://.godot/imported/swipe.wav-9f5f745d47d7e8e31a397445431d9183.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cngorggm2a5gh"
+path="res://.godot/imported/whoosh_1.wav-95650c594ceb527bd9132fe4fe7b7737.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Other/whoosh_1.wav"
+dest_files=["res://.godot/imported/whoosh_1.wav-95650c594ceb527bd9132fe4fe7b7737.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

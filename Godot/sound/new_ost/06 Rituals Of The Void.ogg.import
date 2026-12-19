@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b10xjk7lp54vt"
+path="res://.godot/imported/06 Rituals Of The Void.ogg-7c54f46e5199cd3663204a9021373a2a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/06 Rituals Of The Void.ogg"
+dest_files=["res://.godot/imported/06 Rituals Of The Void.ogg-7c54f46e5199cd3663204a9021373a2a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

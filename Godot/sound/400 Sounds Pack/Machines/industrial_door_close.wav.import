@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b34se8flganjm"
+path="res://.godot/imported/industrial_door_close.wav-b3d9d068487fb47ef27e192036ddef54.sample"
+
+[deps]
+
+source_file="res://sound/400 Sounds Pack/Machines/industrial_door_close.wav"
+dest_files=["res://.godot/imported/industrial_door_close.wav-b3d9d068487fb47ef27e192036ddef54.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

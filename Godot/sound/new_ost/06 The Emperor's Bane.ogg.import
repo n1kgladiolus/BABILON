@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://755o8txp0we"
+path="res://.godot/imported/06 The Emperor's Bane.ogg-3d1834ed54b483072f5fcc236552605a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/new_ost/06 The Emperor's Bane.ogg"
+dest_files=["res://.godot/imported/06 The Emperor's Bane.ogg-3d1834ed54b483072f5fcc236552605a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
